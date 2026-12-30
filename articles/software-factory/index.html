@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="I built two software factories with Claude Code so I could go get groceries without bringing development to a grinding halt.">
+<title>I built a software factory so I could get groceries | Lungdart</title>
+<link rel="icon" href="../../assets/prompt.svg">
+<link rel="stylesheet" href="../../assets/terminal.css">
+<style>
+figure{margin:1rem 0}
+figure a img{cursor:zoom-in}
+.switch{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:1rem 0}
+.switch>figure{display:none;flex-basis:100%;margin:0}
+.switch>label,summary,.number{font: .93rem/1.5 var(--mono)}
+.switch>label{cursor:pointer;padding:.5rem .85rem;color:var(--muted);border:1px solid var(--line)}
+.switch>input{position:absolute;opacity:0;width:1px;height:1px}
+.switch>input:focus-visible+label{outline:2px solid white}
+.switch>input:checked+label{color:var(--green);background:#11231c;border-color:var(--green)}
+.switch>input:checked+label+figure{display:block;order:1}
+.box{margin:1.5rem 0;padding:1rem;border:1px solid var(--line);background:#0e1915}
+.bar{display:flex;height:1.4rem;margin:1rem 0;background:#34413d}
+.bar span{background:var(--green)}
+.bar .audit{background:var(--cyan)}
+summary{cursor:pointer;padding:.6rem 0;color:var(--green)}
+details{border-top:1px solid var(--line)}
+details p{margin:.1rem 0 1rem;font-size:1rem}
+.number{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:.5rem}
+.cast div{padding:.8em;border-left:2px solid var(--line);font-size:1rem}
+.cast b{display:block;color:var(--cyan);font: .9rem var(--mono)}
+</style>
+<header><a class="prompt" href="../../">~/lungdart $ <span class="cursor"></span></a><nav><a href="../../#posts">./posts</a></nav></header>
+<main><article>
+<div class="meta">04 / SOFTWARE DEVELOPMENT</div>
+<h1>I built a software factory so I could get groceries</h1>
+<p>One of my biggest complaints about working with AI is that I can have a dozen coding agents working on different things at the same time and if I leave the house to go get groceries the whole operation comes to a grinding halt. A good portion of my involvement up to that point might have been telling them to go ahead and do the next thing.</p>
+<p>Back in August I came across ThePrimeagen critiquing an article Steve Yegge had written called <a href="https://yegge.ai/essays/the-shape-of-things-to-come/">The Shape of Things to Come</a>. I thought it sounded pretty interesting so I pointed Claude Code at the article and we got to work designing a software factory.</p>
+<p>I wanted to be able to tell it what I wanted built and have it figure out how to divide up the work, write the code, test it and review it without needing me to keep things moving. I ended up building two versions of it. I tried the first one out on a game I was tinkering with and had the second one build an application for my wife.</p>
+<p>Apparently I had a pretty good idea what my biggest problem was going to be before we even got started. This was my second message to Claude.</p>
+<figure class="chat"><figcaption>Claude Code · August 31 · excerpt</figcaption>
+<pre><code><b>Shawn</b>   This is a toy unfortunately, I have no massive pile of work that needs accomplishing personally. I do not run a legacy MMO.</code></pre></figure>
+<p>Steve had Wyvern, a multiplayer online game he’d started working on in 1996. I had a two-week-old text adventure called Token Crawl.</p>
+<div class="switch" role="group" aria-label="Token Crawl">
+<input id="game" name="apps" type="radio" checked><label for="game">Token Crawl</label>
+<figure><a href="room.png"><img src="room.png" alt="A plumber explores Lantern Ledge with three health points and a full pressure bar."></a><figcaption>Sample game in the original UI. The room description and art are from my early experiments with generating rooms.</figcaption></figure>
+<input id="new" name="apps" type="radio"><label for="new">New crawler</label>
+<figure><a href="crawl.png"><img src="crawl.png" alt="Crawler application form for Doug, a washed-up plumber with anger issues and one good wrench."></a><figcaption>You describe the character you want to play and the game decides what you actually get.</figcaption></figure>
+</div>
+<p>The idea behind Token Crawl was that the first person to walk into a room would cause an LLM to generate it. We’d save the result so the next person to come through would find the same room. I thought it’d be a fun project to tinker with and it was about as close as I was going to get to having an MMO lying around.</p>
+<h2>Who tells it what to do next?</h2>
+<p>If I’m working on something with a single instance of Claude Code it generally has a pretty good idea what the next step is. If I start up another ten instances I now have to explain to each of them what we’re doing, what the other nine are working on and which ones need to finish before they can get started.</p>
+<p>We used <a href="https://github.com/steveyegge/beads">Beads</a> for issue tracking. If you’ve ever used Jira you’re already familiar with most of what we were doing. The bit I was particularly interested in was using the dependencies between tickets to decide when to fire up an agent.</p>
+<p>Say I’ve got three tickets waiting on the same change. As soon as that change passes review all three are available to be picked up. If the reviewer rejects it, it goes back to an implementer and the other three stay put. Draw those dependencies out and you’ve got a directed acyclic graph, or DAG. I could go to bed with a bunch of work blocked and wake up to find it all done.</p>
+<p>The first version of the harness was mostly shell scripts. It knew how to pick up a ticket, start Claude Code in a container with the appropriate instructions and act on the result. The same ticket that got an implementer to write the code would then get an auditor to review it.</p>
+<p>I also let the agents pick their own names and personalities once they knew what their jobs were.</p>
+<details>
+<summary>How the agents described themselves</summary>
+<p>These are excerpts from the eleven identity files I still have.</p>
+<div class="cast">
+<div><b>Implementer</b>“Even-keeled and plainspoken”</div>
+<div><b>Implementer</b>“Plain-spoken and workmanlike”</div>
+<div><b>Auditor</b>“sticking to what the test actually proves”</div>
+<div><b>Janitor</b>“unhurried and plainspoken”</div>
+<div><b>Reviewer</b>“Quiet, unhurried, precise.”</div>
+<div><b>Reviewer</b>“I work quietly and say only what earns its place”</div>
+<div><b>Planner</b>“I work terse and precise”</div>
+<div><b>Curator</b>“Spare and exact”</div>
+<div><b>Curator</b>“Spare and exacting”</div>
+<div><b>Security</b>“Measured and literal”</div>
+<div><b>Security</b>“Measured and skeptical”</div>
+</div>
+</details>
+<p>I thought the personalities were cute in the same way we’d call a Magic: The Gathering deck cute. It’s a lot of fun to play but you wouldn’t take it to a tournament. I couldn’t tell that having a personality made any of the agents better at their jobs and it was a fair bit of extra work to build and maintain.</p>
+<h2>Chatting with the factory</h2>
+<p>One thing I think I nailed in both versions was the interface. I could see at a glance what was running and what was blocked by looking at the graph. If I wanted something changed I could describe it in chat to an agent I called the router. Here I’m complaining about the size of the boxes in the graph and the router is filing a ticket against its own UI.</p>
+<div class="switch" role="group" aria-label="First harness">
+<input id="router" name="first" type="radio" checked><label for="router">V1 / Chat</label>
+<figure><a href="v1-chat.png"><img src="v1-chat.png" alt="A request for readable ticket titles and the router’s response filing harness-ecef."></a><figcaption>Actual conversation from the saved router log, rendered in the original UI. The tab title and queue status are examples.</figcaption></figure>
+<input id="queue" name="first" type="radio"><label for="queue">Queue</label>
+<figure><a href="v1-queue.png"><img src="v1-queue.png" alt="Two branches of dependent tasks, with an implementer and an auditor working on separate tickets."></a><figcaption>V1’s queue renderer with sample dependencies. Green tickets are in progress, yellow ones are ready and dimmed tickets are waiting on other work.</figcaption></figure>
+</div>
+<h2>How long it took to fix one bug</h2>
+<p>I still had the logs from the first attempt so I went looking for an example of what the factory got up to when I left it alone. This one started with a scheduled review of Token Crawl.</p>
+<figure class="box">
+<div class="meta">TOKEN CRAWL / harness-0tu / September 2, 2026 · UTC</div>
+<p>The reviewer found that if you tried to use an ability you didn’t have enough health for, the game still charged you for it.</p>
+<div class="number"><b>1h 02m 18s from filing to merge</b><span>3m 21s implementing and auditing</span></div>
+<div class="bar" aria-hidden="true"><span style="margin-left:86.544%;width:4.334%"></span><span class="audit" style="margin-left:8.079%;width:1.043%"></span></div>
+<details><summary style="color:var(--muted)">14:03:14 · Waiting for an implementer · 53m 55s</summary><p>The review started at 13:54:56 and turned up seven issues. The clock starts when the reviewer filed this one.</p></details>
+<details open><summary>14:57:09 · Implementation · 2m 42s</summary><p>The implementer moved the health check ahead of the code that spends the resource and added a regression test. The offline suite reported 186 passes and 8 deselected tests.</p></details>
+<details><summary style="color:var(--muted)">14:59:51 · Handoff and wait · 5m 02s</summary><p>The harness queued the audit one second after the implementation finished. The auditor picked it up at 15:04:53.</p></details>
+<details><summary style="color:var(--cyan)">15:04:53 · Audit · 39s</summary><p>The auditor checked that the test gave the player 3 HP, an ability costing 5 HP and a full resource pool. The harness merged the fix at 15:05:32.</p></details>
+<figcaption>Recorded V1 events. Expand each step for details. Grey is time this ticket spent between stages, not necessarily time the factory was idle.</figcaption>
+</figure>
+<p>An hour is a long time to sit around waiting for somebody to move an if statement. In this case I didn’t have to find the bug, explain how to reproduce it or sit around waiting for anybody.</p>
+<p>Of course I’d also given the factory the ability to work on itself. I was curious how many of the output tokens I could account for actually went towards making a better dungeon crawler.</p>
+<figure class="box">
+<div class="number"><b style="color:var(--green)">Harness · 70.2%</b><b style="color:var(--cyan)">Token Crawl · 29.8%</b></div>
+<div class="bar" aria-hidden="true"><span style="width:70.17%"></span><span class="audit" style="flex:1"></span></div>
+<div class="number"><span>1,905,977 · 265 runs</span><span>810,162 · 129 runs</span></div>
+<figcaption>394 V1 runs with both a project label and recorded usage. This counts output tokens only, not total spend. The harness category includes shared housekeeping.</figcaption>
+</figure>
+<p>To be fair, at this point the factory was considerably more interesting to me than the game.</p>
+<h2>Building the second one</h2>
+<p>By October I figured I’d learned enough to have another go at it. I kept the chat interface and the DAG, dropped the personalities and moved the whole thing into Kubernetes. Each agent got its own pod when it had work to do. This time the implementers opened pull requests on GitHub and a reviewer could merge them once CI passed.</p>
+<p>I also had an application I wanted built for my wife to manage volleyball tournaments. Organizers could post tournaments, teams could register for them and once you knew who was playing you could put together the brackets.</p>
+<p>Each project got its own chat. I could give it a goal and the project owner would compare that with what was already implemented and what was in the queue. The planner would break down the outstanding work into tickets. Agents could leave each other notes on a shared message board and if they needed me to make a decision I’d get a notification.</p>
+<div class="switch" role="group" aria-label="Second harness">
+<input id="graph" name="second" type="radio" checked><label for="graph">V2 / Ticket graph</label>
+<figure><a href="v2-tickets.png"><img loading="lazy" src="v2-tickets.png" alt="The tournament ticket graph with a blocked design decision and the publishing ticket selected."></a><figcaption>Original UI with sample tickets. The designer needs a decision on the printed brackets. The implementer can keep working on publishing them.</figcaption></figure>
+<input id="chat" name="second" type="radio"><label for="chat">Chat</label>
+<figure><a href="v2-chat.png"><img loading="lazy" src="v2-chat.png" alt="An example conversation about printing one bracket per division so it can be posted at each court."></a><figcaption>Sample conversation showing how I could unblock a ticket without leaving chat.</figcaption></figure>
+<input id="agents" name="second" type="radio"><label for="agents">Agents</label>
+<figure><a href="v2-agents.png"><img loading="lazy" src="v2-agents.png" alt="Seven agent cards with pixel art mascots, responsibilities and schedules."></a><figcaption>This time each role got a cartoon mascot. These are the actual roles and schedules with dummy run counts.</figcaption></figure>
+</div>
+<p>I eventually had to add an “I don’t care, you pick” option after the designer came to me to find out how I’d like it to organize a particular table when the screen got below a certain width.</p>
+<p>By October 8th a single project had eaten through my remaining free GitHub Actions minutes overnight. I’d made passing CI a requirement for merging a pull request so the entire operation was now blocked. I added support for self-hosted runners to the factory so I could run the tests on the same cluster.</p>
+<h2>401 commits in five days</h2>
+<p>That’s what I found in the volleyball repo between October 7th and 11th. When my wife and I sat down to try it out, it kind of sucked.</p>
+<p>It felt like a bunch of people had each built a different part of the application without having seen what anybody else was working on. Which, when I went back through the instructions I’d given the planner, was pretty much what I’d asked for.</p>
+<figure class="chat"><figcaption>Planner prompt · October 8 · excerpt</figcaption>
+<pre><code>Prefer more, smaller tickets over fewer large ones.</code></pre></figure>
+<p>Take logging out for example. The logout button in the header was one ticket. The API endpoint to log out was another. Each got its own Claude Code session, pull request, CI run and review.</p>
+<p>We changed the planner prompt a couple of days in.</p>
+<figure class="chat"><figcaption>Planner prompt · October 10 · excerpt</figcaption>
+<pre><code>Never split one feature by layer into separate backend, API and UI tickets.</code></pre></figure>
+<p>That gives an agent a much better idea of how a feature is supposed to work. It still leaves you with a bunch of independently designed features. I’m sure I could have worked through that problem too. What I actually did was open Claude Code in the volleyball repo and have it go over the application a few times until it was at least semi-consistent.</p>
+<figure><a href="tournament.png"><img loading="lazy" src="tournament.png" alt="A monthly volleyball calendar with five fictional tournaments."></a><figcaption>The tournament calendar with dummy data. This is from November 8th, after I’d gone back over the application.</figcaption></figure>
+<h2 id="workload">Keeping the factory busy</h2>
+<p>A friend and former coworker was building his own versions of this around the same time. We’d compare notes as we went and came to much the same conclusion about the overhead. He ended up keeping Claude Code and building his own tooling around managing projects and sessions. He still uses it daily.</p>
+<p>I was burning through my subscriptions. Some of that was to be expected considering I’d just figured out how to keep multiple instances of Claude Code working all night. I was also paying over and over again to get a new agent up to speed on an application so it could do something as involved as adding a button.</p>
+<table class="results">
+<thead><tr><th scope="col">The workload</th><th scope="col">What worked better for me</th></tr></thead>
+<tbody>
+<tr><th scope="row">Change how the tournament brackets work</th><td>Driving one agent myself. Getting six other things done at the same time doesn’t get me my brackets any sooner.</td></tr>
+<tr><th scope="row">Build the calendar, team registration and brackets</th><td>The factory. It can work on all three in parallel and I eventually have to go to bed.</td></tr>
+</tbody></table>
+<p>I use software factories at work and they’re incredibly useful. Individual tasks still take forever and eat a pile of tokens, but we have years of backlogged work to get through and I’m not personally footing the bill.</p>
+<p>At home I might have an hour’s worth of work I want done today and nothing else for a couple of days.</p>
+<h2 id="management">The future of software development</h2>
+<p>I have no idea what my workflow will look like six months from now and I suspect anybody who tells you otherwise is trying to sell you something. I have a hard time calling software factories the future considering we’re already using them.</p>
+<aside>If anything I think these systems might be a better fit for management and leadership than engineering.</aside>
+<p>A lot of engineering decisions depend on context you pick up over years. You know why a system works the way it does and who else in the company depends on it. You’re weighing what the company wants against what your users need and what you think is good engineering practice.</p>
+<p>Meanwhile I was having trouble giving the agents working on the volleyball app enough context to know we already had a Manage Brackets button.</p>
+<figure class="chat"><figcaption>VB Tournament · Git history</figcaption>
+<pre><code><b>6e46589</b> Web: one shared ManageBracketsButton instead of four copies (ticket 508) (#452)</code></pre></figure>
+<p>One of the things I think makes a good CEO is the ability to make a lot of reasonably good decisions quickly and confidently with partial information. You can’t hold everybody up while you get up to speed on every decision that comes across your desk.</p>
+<p>Looking back at the two harnesses, I’d say half the jobs I gave the agents were management jobs. Figure out what’s left to do, split it up, work out who’s waiting on whom and decide what needs my attention. That’s a pretty good description of the job I needed somebody to cover while I was out getting groceries.</p>
+</article></main><footer><a href="../lan-party/">← 03 / LAN parties at my house</a><a href="../../">All posts</a></footer>
+</html>
