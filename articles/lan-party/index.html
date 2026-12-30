@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/prompt.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LAN parties at my house | Lungdart</title>
+<link rel="stylesheet" href="../../assets/terminal.css">
+<header><a class="prompt" href="../../">~/lungdart $ <span class="cursor"></span></a><nav><a href="../../#posts">./posts</a></nav></header>
+<main><article>
+<div class="meta">03 / GAME DEVELOPMENT</div>
+<h1>LAN parties at my house</h1>
+<p>A few weeks ago my son had a couple of friends over for a sleepover. We ordered pizza and a good portion of the conversation around the table was dedicated to arguing over whose video game was going to be the best. We were still waiting on Claude Code to finish writing them.</p>
+<p>It reminded me of being a teenager having LAN parties with 4 TVs, 4 Xboxes, 4 copies of Halo CE, one network switch and cables all over the floor. After each 16 man deathmatch we’d all run out to the kitchen since it was middle ground and discuss the match. I have some really fond memories of LAN parties in general but those nights playing Halo in particular really stand out.</p>
+<p>I’m so happy they get to do this.</p>
+<h2>It started with a YouTube reaction video</h2>
+<p>Back in May I caught my son watching people on YouTube trying to predict which of a bunch of coloured cubes bouncing around the screen was going to win a race. He was absolutely pumped about it. I mentioned that it’d probably be pretty simple to make and he asked if I’d make it for him.</p>
+<p>He’s six now and his understanding of what I do for a living is that Dad does something with computers and uses AI a lot. He’ll talk to AI himself from time to time, usually to ask it a few questions or tell it a kid joke.</p>
+<p>I described the game to Claude Code and once we had it working it was “Can it do this? Can we do that?” We spent the better part of an hour adding things to it. We ended up with a level editor so he could draw his own walls, place the cubes and decide where the knives went.</p>
+<figure><a href="cubes.jpg"><img src="cubes.jpg" alt="Eight coloured cubes with eyes face a wall of coloured bars. Two knives sit on the other side."></a><figcaption>Cube Race War. One of my requests to Claude was “Also BIGGER eyes, more cuter more better!”</figcaption></figure>
+<p>It was the highlight of his day and he promptly forgot about it.</p>
+<p>We’d just gotten our goldador and he was absolutely smitten with her. Naturally he wanted to make a game about her. From what I can remember we sat on the couch and worked out how the game would work, then went upstairs and asked Claude to make it.</p>
+<p>Considering how much he loved this dog I find it pretty funny that the object of the game was to get through the house without her killing you.</p>
+<figure><a href="chase.png"><img loading="lazy" src="chase.png" alt="A boy hides on the far side of a table from a golden dog patrolling the living room."></a><figcaption>You can throw a squeaky toy to distract her. There’s a potion at the end of the game to cure her so she’s friendly again.</figcaption></figure>
+<p>Somewhere over the course of that weekend I turned the first game into a little web portal for his games and hosted it publicly out of my homelab. When his friends came over for sleepovers they’d bring their tablets and he’d show them what we’d been up to.</p>
+<p>They got about an hour of play in before I got the first “Can you make me a game?”</p>
+<h2>Apparently Dad gets an entry too</h2>
+<p>Of course I said yes. You’d be surprised how long you can get a group of kids to sit still and stare in awe at a terminal. Now if there’s a sleepover there’s a pretty good chance we’re having a game making competition. They play each other’s games and argue over whose is the best. It’s an absolute blast.</p>
+<p>I went back through my Claude Code history for the night we had pizza. Here’s how I started the session on December 4th.</p>
+<figure class="chat"><figcaption>Claude Code · December 4 · excerpt</figcaption>
+<pre><code><b>Shawn</b>   Grok the code base, I want to fan out to three agents to create three simultaneous games, but you need to understand it in full first.</code></pre></figure>
+<p>I wanted to make sure the agents weren’t going to step on each other’s toes so we gave each one its own Git worktree. That gave them each a separate copy of the code to work on and we merged the games back into the portal as a batch.</p>
+<p>One of the boys wanted a prison escape game. I had a bit of trouble communicating the requirements for that one to Claude.</p>
+<figure class="chat"><figcaption>Same session · excerpt</figcaption>
+<pre><code><b>Shawn</b>   No the prison is the ball from what I'm gathering. like you're in a ball thats rolling. Maybe just do a cut scene for the ball, then zoom in and its normal top down and it doesn't impact anything</code></pre></figure>
+<p>We also had a fighting game with rag dolls and a sequel to a game where my kid goes Super Saiyan. I fired up a fourth agent for my entry, Honey-Do List, where you fix the roof, replace the siding, paint the house and do some landscaping.</p>
+<p>The boys got another round in that night bringing us up to seven games. I had to add a Dad’s Games tab to the portal.</p>
+<p>My personal favourites are the first two Super Saiyan games. They’re pretty simple but the cutscenes make it feel like you’ve actually played through a story. I’m also a fan of the puns. In the sequel you fight a brick phone that transforms into a flip phone before reaching its final form, Perfect Cell Phone.</p>
+<figure><a href="perfect-phone.jpg"><img loading="lazy" src="perfect-phone.jpg" alt="Dad and son fire a beam together at a giant angry smartphone in the tournament ring."></a><figcaption>Dad gets in on the action for the final attack. “Beep. Beep. Beep. The Cell Phone has been HUNG UP.”</figcaption></figure>
+<h2>He already owned the game</h2>
+<p>The first game he really kept going back to was a clone we made of the Trees Hate You demo. He loved the demo and wanted to play it on his iPad. Reverse Engineer Anything had just come out so I figured fuck it, let’s try it. Once he realized we could make changes to the game the requests got pretty ridiculous. I ended up putting the mods behind feature flags so he could turn them on and off.</p>
+<p>He still farts around with that one but the big one around here is Slime Defense.</p>
+<p>He used to play Bloons TD 6 on an Android tablet he broke. He was gifted an iPad and was shocked to find out he had to buy the game again. As far as he was concerned he already owned it. He asked if we could do what we did with Trees Hate You and put it on his portal.</p>
+<p>I suggested we take the gameplay he liked and make his own tower defense game instead. He plays it more than Roblox these days and his friends love it too.</p>
+<figure><a href="slimes.jpg"><img loading="lazy" src="slimes.jpg" alt="A row of slimes winds around a pond while a group of characters fires at them from the grass."></a><figcaption>Slime Defense. This is the game I have to be careful making changes to now.</figcaption></figure>
+<p>We recently made a game called Clay Clash where you draw your own monster and then fight other monsters with it.</p>
+<figure><a href="clay-clash.jpg"><img loading="lazy" src="clay-clash.jpg" alt="A blue clay monster in a red bow tie faces a red monster wearing a gold crown."></a><figcaption>The library we used to turn the drawings into little clay monsters is on GitHub: <a href="https://github.com/fournarin/claymation">fournarin/claymation ↗</a></figcaption></figure>
+<p>He liked the look of it enough that he wanted to redo all of Slime Defense in claymation.</p>
+<p>Considering how much time he spends playing the damn thing I wanted him to give some thought to what would happen if we made all those changes and he didn’t like it anymore. We talked it over and settled on a skin system. People have been playtesting that idea for decades so I figured it was a pretty low risk change.</p>
+<p>Now if you hold your finger on a tower before placing it you can pick the original artwork, a clay version of the same character or one you’ve drawn yourself. We left the gameplay alone.</p>
+<h2>Screen time</h2>
+<p>We don’t have a screen time limit at our house. We don’t have a set bedtime either. We pay attention to how he’s behaving, whether he’s being kind and whether he’s taking care of the things he needs to do. If he can manage all that while using his screens as he sees fit, so be it.</p>
+<p>We do limit what he can do in some apps. He can’t chat in Roblox or comment on YouTube videos but outside of the stranger danger stuff it’s pretty wide open for his little sponge of a brain to absorb.</p>
+<p>I’m quite happy to have AI write the code. The bit I want him to work through is all the little nuances of designing software. He can tell me in about two seconds that he wants everything made out of clay and we can spend considerably longer discussing what that’ll mean for a game he plays every day.</p>
+<p>I can’t predict the future but I suspect a good portion of what’s left for people to do in software development will be working through those decisions and figuring out how to communicate what we want to an AI. I’d like him to have a good foundation in that. In the meantime I get to sit on the couch with him and work out the finer details of being chased around the house by an 80 lb dog.</p>
+<p>I post the games we make on Facebook and Discord for friends and family. People play them and thank him for making them. A few seemed pretty eager to give it a go with their own kids so I put together a public version of the portal to save them the trouble of setting up the hosting. I was surprised how few took that next step.</p>
+<figure class="chat"><a href="https://games.lungdart.net/" style="display:block"><img loading="lazy" src="games.webp" alt="The public game catalogue showing Globe Trotter, Don’t Poop Yourself! and Card Declined."><span style="display:block;padding:.65rem 1rem;background:#11231c;font:1rem var(--mono)">games.lungdart.net ↗</span></a></figure>
+<p>When I was a teenager all I wanted to do was make video games and hack. Before AI I’d probably finished three or four games in my life. They were little toys I’d tinkered with for months. That last 20% was a real hurdle as evidenced by the dozens I abandoned.</p>
+<p>Now I’m 41, I can conjure video games into existence with a thought and I make a living defending the internet from AI hacking agents.</p>
+<p>What the fuck happened?</p>
+</article></main><footer><a href="../guitar-pedal/">← 02 / Lung Drive</a><a href="../../">All posts</a></footer>
+</html>
