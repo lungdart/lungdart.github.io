@@ -1,20 +1,10 @@
-## Writeups
-My personal writeups for various CTFs and challenges that I've completed
+# lungdart.net
 
-### Hack the Box
-<!-- * [Passage](writeups/htb/passage) -->
-<!--* [OpenKeys](writeups/htb/openkeys) -->
-<!-- * [Academy](writeups/htb/academy) -->
-<!-- * [Time](writeups/htb/time) -->
-* [ScriptKiddie](writeups/htb/scriptkiddie)
-* [Delivery](writeups/htb/delivery)
+Static project journal. The site lives at the repository root, with a custom domain in `CNAME`. No build step. Serve this directory over HTTP to preview.
 
-### Try Hack Me
-* [Wonderland](writeups/thm/wonderland)
-<!-- * [The Market Place](writeups/thm/themarketplace) -->
-<!-- * [The Great Escape](writeups/thm/thegreatescape) -->
+- `articles/opencode/` — moving from Claude Code to OpenCode and testing computer control
+- `articles/guitar-pedal/` — analog circuit, PCB and enclosure experiment
+- `audio/` — listening tests; CC0 source links are on the player page
+- `assets/` — project renders and the site stylesheet
 
-## Contact
-* shawn at lungdart[.]net
-* [github](https://github.com/lungdart)
-* [linkedin](https://www.linkedin.com/in/shawn-boutilier)
+The samples are outputs of a circuit simulation, not recordings of a production pedal.

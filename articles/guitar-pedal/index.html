@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/prompt.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lung Drive: designing an analog guitar pedal with OpenCode | Lungdart</title>
+<link rel="stylesheet" href="../../assets/terminal.css">
+<header><a class="prompt" href="../../">~/lungdart $ <span class="cursor"></span></a><nav><a href="../../#posts">./posts</a><a href="../../audio/">./audio</a></nav></header>
+<main><article>
+<div class="meta">02 / HARDWARE</div>
+<h1>Lung Drive: designing an analog guitar pedal with OpenCode</h1>
+<p>For this test I had OpenCode design a TS9 clone with a modified Big Muff Pi tone stack. I wanted to see how well OpenCode would do with the circuit design, but I was also interested in how it would handle the physical layout of the pedal. I had it design an enclosure to print on a Bambu Lab P1S.</p>
+<p>The pedal is all analog. It runs off a 9V battery or a DC adapter and uses a momentary footswitch to toggle between the clean and distorted signals. I haven’t built it yet, but we can run a recording through the circuit simulation and listen to the output.</p>
+<figure><a href="../../assets/case.png"><img src="../../assets/case.png" alt="FreeCAD render of Lung Drive, a blue pedal with an engraved pair of lungs, three orange knobs and a soft-touch switch"></a><figcaption>Lung Drive, as modelled in FreeCAD. The artwork and lettering are recessed into the face of the enclosure.</figcaption></figure>
+<h2>Simulating the pedal</h2>
+<p>Initially I had a recording of the same note picked twice, once softly and once hard. I wanted to hear an actual riff so I had a subagent find a clean guitar recording and run it through the same four settings in ngspice.</p>
+<p>The recording is from <a href="https://huggingface.co/datasets/Julian-br/GuitarJam">GuitarJam</a>. It’s a Strat plugged directly into a Scarlett Solo. We used six seconds of the recording and left the level on the pedal all the way up.</p>
+<aside id="listen"><strong>Here’s what the simulation sounds like.</strong>
+<audio controls preload="metadata" src="../../audio/riff/compare.wav" aria-label="Clean guitar followed by four distortion settings"></audio>
+Clean first. Then Drive/Tone at 10/50, 50/50, 90/25 and 90/75. <a href="../../audio/">Play the settings individually →</a></aside>
+<p>If you compare the last two clips the only thing we changed on the pedal was the tone. At 25% we got 369 mV RMS out of the simulation and at 75% we got 204 mV. I had the clips level matched afterwards so you can compare the two without having to adjust your volume.</p>
+<p>We used 180 mV peak for the input. That’s an estimate since we don’t know what the actual voltage coming off the pickups was when the riff was recorded.</p>
+<h2>Modifying the TS9</h2>
+<p>The TS9 uses one half of a dual op amp for the overdrive and the other for the tone control. The Big Muff tone control is passive so we can reuse the second half of the op amp to make up for the signal loss through the tone stack.</p>
+<p>In the schematic below we have a low pass filter feeding one side of the tone pot and a high pass filter feeding the other. As we turn the pot we’re changing how much of each signal makes it to the second half of the op amp. With a 33 kΩ feedback resistor and a 10 kΩ resistor to the reference voltage we get a gain of 4.3.</p>
+<figure><a href="../../assets/schematic.png"><img loading="lazy" src="../../assets/schematic.png" alt="Analog pedal schematic with clipping, tone, recovery, switching and power sections"></a><figcaption>C4 is the 47 nF capacitor ahead of the tone stack. Click the schematic for the full size image.</figcaption></figure>
+<h2>PCB layout</h2>
+<p>The first board we routed was 80 mm by 71 mm and used through-hole components. The pots, jacks, LEDs and footswitch mount to the enclosure and wire to the board.</p>
+<figure><a href="../../assets/routed-3d.png"><img loading="lazy" src="../../assets/routed-3d.png" alt="Angled KiCad render of the populated through-hole pedal board"></a><figcaption>KiCad render of the populated board. The design rule check reported no violations or unconnected pads.</figcaption></figure>
+<p>I had OpenCode compare the parts list against JLCPCB’s assembly inventory to see what we could get them to populate for us. The board has 36 resistors but only 13 different values. We found all 13 in stock in an 0805 package. Three of those values were listed as Extended parts. At $3.07 to load each feeder we’d have paid an extra $9.21 per order for seven resistors per board.</p>
+<p>Looking up the same values in 0603 we found all three in their Basic library. We changed the footprints for those seven resistors and left the other 29 in 0805. The new layout has 47 surface mount components, all on the same side of the board.</p>
+<figure><a href="../../assets/hybrid-top.png"><img loading="lazy" src="../../assets/hybrid-top.png" alt="Hybrid PCB with surface mount resistors and diodes alongside through-hole capacitors, transistors and op amp"></a><figcaption>Same board dimensions and mounting holes as the through-hole version. <a href="../../assets/hybrid-3d.png">View the populated board at an angle.</a></figcaption></figure>
+<p>I decided to go with partial assembly. JLCPCB had 46 of the 47 surface mount components in their Basic library when we checked. The exception was C3, a 51 pF capacitor. For the $3.07 it would cost to load another feeder, I could buy five packs of 50 of them and still have change left over. I’ll solder that one myself.</p>
+<p>The two J113s used to switch between the clean and distorted signals need to be tested individually. The cutoff voltage can vary from −0.5 V to −3 V. In the simulation we could still get some of the distorted signal coming through with the pedal bypassed, depending on which end of that range we used.</p>
+<h2>Fitting everything in the enclosure</h2>
+<p>We exported the populated board from KiCad as a STEP file and imported it into FreeCAD. This gave us the location and height of the components to work with when placing the board in the enclosure.</p>
+<figure><a href="../../assets/layout.png"><img loading="lazy" src="../../assets/layout.png" alt="Internal layout with the circuit board at the top, footswitch in the middle and a battery and connector across the bottom"></a><figcaption>The orange block at the bottom is the battery. Black is the snap. Red is space reserved for the leads. The grey boxes are estimates for the panel hardware.</figcaption></figure>
+<p>For the battery we allowed 48.5 mm for the length of the battery itself and another 9 mm for the snap. The battery holder is part of the enclosure so we can print the whole thing together. Removing the four screws on the bottom gives us access to both the battery and the board.</p>
+<p>There’s about 2.8 mm between the leads on the underside of the board and the bottom plate. That measurement doesn’t include any solder, wiring or shielding. The jacks and pots in the model are approximations as well, so I still need to check the fit with the actual hardware.</p>
+<h2 id="artwork">Adding the artwork</h2>
+<p>Once I’d settled on Lung Drive for the name, I asked for a pair of lungs with a waveform running across them. If you follow the wave from left to right you can see the peaks flatten out as the signal clips. It’s an illustration of what the pedal does, rather than a trace from the simulation.</p>
+<figure><a href="../../assets/hybrid-bottom.png"><img loading="lazy" src="../../assets/hybrid-bottom.png" alt="Solder side of the hybrid board with the Lung Drive logo, Shawn Boutilier and GPT-6.3 Astra in white silkscreen"></a><figcaption>There was enough room on the back of the board for the logo and both our names. We moved the label for R27 without moving the resistor or rerouting any traces.</figcaption></figure>
+<p>Since I’m printing the enclosure I can build the texture right into the face instead of having to paint it. We used the same <a href="../../assets/lung-drive.svg">vector drawing</a> for the silkscreen and the enclosure, only this time we cut the artwork, lettering and marks around the knobs 0.6 mm into the plastic. That leaves 2.9 mm of material behind the engraving and lets me print the enclosure face down.</p>
+<figure><a href="../../assets/face.png"><img loading="lazy" src="../../assets/face.png" alt="Front view of Lung Drive with Drive, Tone and Level controls and a waveform across the lungs" style="max-width:26rem;margin:auto"></a><figcaption>The Drive, Tone and Level markings are part of the print. I still need to see how well the smaller lettering prints on the P1S.</figcaption></figure>
+<aside><a href="../../audio/">Listen to the riff and the single-note test →</a></aside>
+</article></main><footer><a href="../opencode/">← 01 / From Claude Code to OpenCode</a><a href="../../">All posts</a></footer>
+</html>

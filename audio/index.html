@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="../assets/prompt.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lung Drive / Listening test</title>
+<style>
+:root{color-scheme:dark}body{max-width:46rem;margin:5vh auto;padding:0 1rem;background:#080c0b;color:#e2ebe7;font:1rem/1.6 system-ui}h1,h2,b,a,label{font-family:ui-monospace,monospace}h1{font-size:clamp(1.6rem,5vw,2.4rem);line-height:1.15}b,label{color:#69ff99}a{color:#74e2eb}nav{display:flex;gap:1.5rem;flex-wrap:wrap}h2{font-size:1.25rem;margin:2.5rem 0 .4rem}p{margin:.5rem 0 1.4rem}section{display:grid;grid-template-columns:1fr 1.5fr;align-items:center;gap:.6rem;border-top:1px solid #284439;padding:.55rem 0}audio{width:100%;min-width:0}footer{color:#acc5b7;font-size:.93rem;margin:2rem 0}section:focus-within{background:#10231c}@media(max-width:550px){section{grid-template-columns:1fr;gap:.25rem}}
+</style>
+<main>
+<a href="../">~/lungdart</a><b>/audio $</b> · <a href="../articles/guitar-pedal/">Pedal build</a>
+<h1>Lung Drive listening test</h1>
+<nav><a href="#riff">01 / Real riff</a><a href="#notes">02 / Single note</a></nav>
+<p>Clean guitar first, then the same recording through four settings of the simulated pedal. Level is full. I matched the RMS levels after the fact so the louder clip doesn’t win by default.</p>
+<h2 id="riff">01 / Real riff</h2>
+<p>Six seconds of a Strat plugged straight into a Scarlett Solo. No amp or cabinet.</p>
+<section><span>All five in order</span><audio aria-label="Riff: All five in order" controls preload="metadata" src="riff/compare.wav"></audio></section>
+<section><span>Clean input</span><audio aria-label="Riff: Clean input" controls preload="metadata" src="riff/dry.wav"></audio></section>
+<section><span>Drive 10% · Tone 50%</span><audio aria-label="Riff: Drive 10% · Tone 50%" controls preload="metadata" src="riff/d10-t50.wav"></audio></section>
+<section><span>Drive 50% · Tone 50%</span><audio aria-label="Riff: Drive 50% · Tone 50%" controls preload="metadata" src="riff/d50-t50.wav"></audio></section>
+<section><span>Drive 90% · Tone 25%</span><audio aria-label="Riff: Drive 90% · Tone 25%" controls preload="metadata" src="riff/d90-t25.wav"></audio></section>
+<section><span>Drive 90% · Tone 75%</span><audio aria-label="Riff: Drive 90% · Tone 75%" controls preload="metadata" src="riff/d90-t75.wav"></audio></section>
+<h2 id="notes">02 / Single note</h2>
+<p>Same A, picked softly and then hard. Listen for how much of that difference survives the clipping stage.</p>
+<section><span>All five in order</span><audio aria-label="Single note: All five in order" controls preload="metadata" src="compare.wav"></audio></section>
+<section><span>Clean input</span><audio aria-label="Single note: Clean input" controls preload="metadata" src="dry.wav"></audio></section>
+<section><span>Drive 10% · Tone 50%</span><audio aria-label="Single note: Drive 10% · Tone 50%" controls preload="metadata" src="d10-t50.wav"></audio></section>
+<section><span>Drive 50% · Tone 50%</span><audio aria-label="Single note: Drive 50% · Tone 50%" controls preload="metadata" src="d50-t50.wav"></audio></section>
+<section><span>Drive 90% · Tone 25%</span><audio aria-label="Single note: Drive 90% · Tone 25%" controls preload="metadata" src="d90-t25.wav"></audio></section>
+<section><span>Drive 90% · Tone 75%</span><audio aria-label="Single note: Drive 90% · Tone 75%" controls preload="metadata" src="d90-t75.wav"></audio></section>
+<footer>ngspice · 47 nF prefilter · Electrical settings, not knob angles.<br>Recordings: <a href="https://huggingface.co/datasets/Julian-br/GuitarJam">GuitarJam, Julian-br</a> and <a href="https://freepats.zenvoid.org/ElectricGuitar/clean-electric-guitar.html#FSBS_Direct">FreePats FSBS Direct</a>. Both published under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>.</footer>
+</main>
+<script>
+document.addEventListener('play',event=>{for(const clip of document.querySelectorAll('audio'))if(clip!==event.target)clip.pause()},true)
+</script>
+</html>

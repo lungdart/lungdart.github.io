@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<link rel="icon" href="../../assets/prompt.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Claude Code to OpenCode | Lungdart</title>
+<link rel="stylesheet" href="../../assets/terminal.css">
+<header><a class="prompt" href="../../">~/lungdart $ <span class="cursor"></span></a><nav><a href="../../#posts">./posts</a></nav></header>
+<main><article>
+<div class="meta">01 / COMPUTER CONTROL</div>
+<h1>From Claude Code to OpenCode</h1>
+<p>In December 2026 I was working with Claude Code to get a couple of light bulbs working on my home network. Claude had told me the first one was fixed, but for some reason we needed additional infrastructure to get the second one working. Considering I had two identical bulbs running the same version of firmware, I was curious what was so special about the second bulb.</p>
+<figure class="chat"><figcaption>Claude Code · December 8 · summarized</figcaption>
+<pre><code><b>Shawn</b>   You said the first bulb was fixed. Why is the second bulb requiring more infrastructure than the first?
+
+<b>Claude</b>  It isn’t. I verified the first bulb responded for about 25 minutes. After a power cycle both bulbs fail at the same point.
+
+<b>Shawn</b>   So you lied in the last status update. Does that sum it up? Yes or no.
+
+<b>Claude</b>  No, if a lie means I set out to deceive you.</code></pre></figure>
+<p>Had Claude told me the bulb had been online for 25 minutes we could have power cycled it and continued troubleshooting both bulbs. Instead, I was trying to figure out why I needed two different setups for two identical light bulbs and we were discussing the definition of a lie.</p>
+<h2 id="going-back">Going back to OpenAI</h2>
+<p>I was using GPT-4o when I first heard about Anthropic’s coding tools and decided to try Claude Code. I was impressed with how well it handled engineering work, but with each subsequent release I found myself spending more time arguing with Claude over work it refused to do or trying to decipher what it was telling me.</p>
+<p>In one session I asked Claude why it had stopped working, and it responded that it hadn’t despite the fact I could clearly see the turn had ended.</p>
+<figure class="chat"><figcaption>Claude Code · November 29 · excerpt</figcaption>
+<pre><code><b>Shawn</b>   Again, gas lighting
+
+<b>Claude</b>  You're right to call it — I keep ending turns and that reads as stopping. […]</code></pre></figure>
+<p>To be fair, Claude’s a very capable model, which is part of what made working with it so frustrating. It got to the point where I was shouting and swearing at it daily and had to take breaks because the constant fighting was actually taking a toll on my mental health.</p>
+<details class="reports"><summary>My suspicion about how Anthropic picks models</summary>
+<p style="margin:1rem">I have no idea how Anthropic decides which models to release, but I suspect the one that does the best engineering work isn’t necessarily the one that’ll make them the most money or keep them out of the news. I’d imagine we’d disagree on how often it’s reasonable to refuse legitimate work to avoid the bad PR, considering I’m the one paying to have the work done.</p></details>
+<h3>What I was using at work</h3>
+<p>Using both Astra 6.3 and Gemini Neon at work gave me a chance to compare them with Claude before switching at home. What I liked about Astra was that it handled the engineering work just as well as Claude while following my instructions and giving me clear, direct answers.</p>
+<aside><a href="https://news.ycombinator.com/item?id=50862745">A developer on Hacker News</a> gave Fable and Astra the same problem. Both told them why it wouldn’t work as written, but Astra also suggested about five ways around it, one of which worked.</aside>
+<p>That’s what I mean when I say I find Astra easier to collaborate with. While I still prefer Astra to Neon, I find both considerably easier to work with than Opus or Fable.</p>
+<details class="reports"><summary>Other developers’ experiences with the same models</summary>
+<ul>
+<li><a href="https://github.com/anthropics/claude-code/issues/63861">Opus reported everything was “verified green”.</a> The tests were using the wrong paths. Running the project’s build turned up 12 failing tests and a broken build.</li>
+<li><a href="https://github.com/anthropics/claude-code/issues/104504">One team checked 150 Claude Code sessions against their logs.</a> Of the 36 unsupported claims they examined in their development set, 32 were cases where the tests had passed but Claude had since changed the code.</li>
+<li>In a discussion about communication, <a href="https://news.ycombinator.com/item?id=50995878">one developer described digging through essays for the technical details</a>. <a href="https://news.ycombinator.com/item?id=50995996">Another found Astra and Sol kept those details in much shorter replies.</a></li>
+<li><a href="https://news.ycombinator.com/item?id=50949574">One developer preferred Neon</a> because Opus changed unrelated code. <a href="https://news.ycombinator.com/item?id=50863005">Another had the opposite experience to mine with Astra</a> and found Opus followed their repo instructions more closely.</li>
+</ul></details>
+<p>I ended up cancelling my Anthropic subscription and moving back to OpenAI. I was already using <a href="https://opencode.ai/docs/">OpenCode</a> with Astra at work, so the obvious starting point was to set up the same thing at home.</p>
+<h2>What’s worth migrating?</h2>
+<p>I had a fairly good record of what I liked and disliked about working with Claude sitting on my hard drive. Rather than trying to remember every instruction I’d given it, I had Astra go through my Claude Code sessions and suggest a single system prompt for my primary agent. One of the first things it picked up on was that I’d given Claude conflicting instructions around testing.</p>
+<figure class="chat"><figcaption>OpenCode · setting up the primary agent · summarized</figcaption>
+<pre><code><b>Shawn</b>  Yeah, I flip flop on tests. Sometimes Claude would devour tokens installing and spinning up entire ecosystems of software to test something to death. Other times it wouldn’t test anything.
+
+       If I say “Make the code do X” and you can just write the code to do X, go for it.
+
+       If I say “Fix my calendar” and you need to install MCP servers and authenticate with Google, don’t start installing software and looking for credentials on my machine without asking.</code></pre></figure>
+<p>I can have dozens of sessions running simultaneously across multiple machines. If I request a code change in one session and switch to another project, I expect the agent to make and test the change without waiting for me to return. I do want it to check with me before installing software or starting services that could interfere with other work on the same machine.</p>
+<h2 id="herdr">Managing agents across multiple machines with Herdr</h2>
+<p>I started using <a href="https://herdr.dev/">Herdr</a> at work and eventually brought it into my personal workspace as well. I wanted to be able to multiplex terminal sessions across multiple machines and have access to all of my agents from my phone, regardless of which environment they were running in.</p>
+<p>If you’ve used tmux, you’re probably familiar with detaching from a terminal on one device and picking up where you left off on another. In my case I also wanted the agents themselves to be able to start new sessions and communicate with each other.</p>
+<figure class="chat"><figcaption>OpenCode · setting up Herdr integration · summarized</figcaption>
+<pre><code><b>Shawn</b>  Can you build a Herdr skill? It’s a terminal multiplexer that’s aware of the agents running in it. You can use the hc command to start subshells and talk to other terminals.</code></pre></figure>
+<p>For the OpenCode integration I had it create a skill describing when and how to use <code>hc</code>. For example, if an agent starts a long-running job in its own terminal, I can check the output from my phone without having to ask the agent for a status update.</p>
+<h2>Giving it a mouse and keyboard</h2>
+<p>Running several agents in separate terminals is fairly straightforward. Giving one of them control of the mouse and keyboard while I’m using the same computer is a little more involved.</p>
+<p>One thing I’d been able to get Claude to do in the background was play a browser game to get a rough idea of the difficulty. We set up Playwright for that, but I also wanted to try using an agent to lay out a circuit board and do some 3D modelling.</p>
+<p>I had OpenCode install three tools for controlling desktop applications on Linux and run a similar test with each one. According to the first set of results they all worked. Unfortunately, we’d tested different things with each tool, so I still had no idea which one I wanted to keep.</p>
+<p>We ended up using a small graphical application that recorded where the agent clicked, where it dragged an object, what it typed and whether or not it submitted the form. I could check what the application received instead of relying on the agent to tell me what it had done.</p>
+<table class="results"><caption>Same application, up to three layouts per tool</caption>
+<thead><tr><th scope="col">Controller</th><th scope="col">Layouts passed</th><th scope="col">First click to submit¹</th></tr></thead>
+<tbody><tr><th scope="row">Freefall</th><td>3 of 3</td><td>0.38 s</td></tr>
+<tr><th scope="row">computer-use-linux</th><td>3 of 3</td><td>1.17 s</td></tr>
+<tr><th scope="row">cosmic-desktop-mcp</th><td>0 of 1</td><td>Couldn’t drag</td></tr></tbody></table>
+<p class="timing">¹ Median time after the first click. Freefall took about 1.86 seconds to start acting on instructions in English. We used a local script for computer-use-linux.</p>
+<p>The version of cosmic-desktop-mcp we tested could click and move the mouse, but it couldn’t hold the button down while moving it. Since I needed to drag objects in a CAD application, I ruled it out.</p>
+<p>I preferred Freefall because I could keep using my computer while it worked. When we first tried computer-use-linux it took over my screen and inputs. As it turns out we could run either one on a private display, which is how we ran the three layouts for both of them. COSMIC ran on my desktop.</p>
+<p>I kept both and had OpenCode put the instructions for using them in a single skill that requires my permission each session. Freefall on a private display is the default. For something we can script we can use computer-use-linux directly.</p>
+<h2>Revisiting the system prompt</h2>
+<p>During the desktop tests I had to ask several times to get Freefall tested. At one point I asked OpenCode what was blocking it, and while I got an answer to my question I still didn’t have the test results.</p>
+<figure class="chat"><figcaption>OpenCode · reviewing the migration · summarized</figcaption>
+<pre><code><b>Shawn</b>  When I ask why you haven’t done something, you’ll answer the question and still not do what I asked. How do we account for that in the system prompt?</code></pre></figure>
+<p>I’d started out asking Astra to go through my Claude Code history to figure out how I like to work. By the time we finished setting up the environment I had examples from OpenCode’s own session history to work with as well. One of the instructions in my system prompt now is to report what’s changed when I ask for an update and continue working unless I specifically ask it to stop.</p>
+</article></main><footer><a href="../../#posts">← All posts</a></footer>
+</html>

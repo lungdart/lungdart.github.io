@@ -1,8 +1,0 @@
-theme: jekyll-theme-hacker
-title: blog
-description: Software and Security
-github:
-  is_project_page: false
-exclude:
-  - LICENSE
-  - CNAME
