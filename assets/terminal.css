@@ -13,3 +13,4 @@ article{max-width:45rem;margin:3.4rem auto;font:1.12rem/1.78 system-ui,sans-seri
 .reports summary{cursor:pointer}.reports li{margin:.7rem 1rem .7rem 0;font-size:1rem}
 .results{width:100%;border-collapse:collapse;font: .96rem/1.5 var(--mono);text-align:left}.results caption{text-align:left;color:var(--cyan);padding:.6rem 0}.results td,.results th{padding:.7rem;border-bottom:1px solid var(--line)}.results thead{background:#11231c;color:var(--green)}.timing{font-size:.94rem;color:#b3c8bd;line-height:1.55}
 @media(max-width:530px){.results{table-layout:fixed;font-size:.8rem}.results th:first-child{width:42%}.results td,.results th{padding:.55rem .28rem}.chat pre{padding:.85rem}}
+.board-views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1rem;margin:1.5rem 0}.board-views figure{margin:0}.board-views img{aspect-ratio:1.1;object-fit:contain}
