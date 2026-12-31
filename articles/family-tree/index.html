@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="I have 63 first cousins. I used Claude Code to build a private site where we could find each other on a map and figure out how we’re related.">
+<title>My cousin wanted a map. I built a social network. | Lungdart</title>
+<link rel="icon" href="../../assets/prompt.svg">
+<link rel="stylesheet" href="../../assets/terminal.css">
+<link rel="stylesheet" href="tree.css">
+<header><a class="prompt" href="../../">~/lungdart $ <span class="cursor"></span></a><nav><a href="../../#posts">./posts</a></nav></header>
+<main><article>
+<div class="meta">11 / FAMILY TREE</div>
+<h1>My cousin wanted a map. I built a social network.</h1>
+<p>I have 63 first cousins.</p>
+<p>One of them needed a favour and put a post up in our family Facebook group asking if any of us lived in one of a handful of places. He wanted a map showing where everybody lived, so I figured I’d build him one.</p>
+<p>My family’s big enough to have its own cliques, so it’s not uncommon to have to ask somebody a fairly basic question about a close relative you barely know. I could see myself clicking on a pin on the map and going right back to the Facebook group to ask how the hell I was related to the person in the picture.</p>
+<p>As far as I was concerned, if I was going to build a website for the family it was going to have a family tree. We’d all have to log in to put ourselves on the map anyway, and once the site knew where each of us fit in the tree it could tell me how we were related when I clicked on your pin.</p>
+<p>By the time I sat down with Claude Code to work out the details I’d added a message board and somewhere to share family photos.</p>
+<figure class="chat"><figcaption>My first prompt about the site · February 13, 2026</figcaption>
+<pre><code>This is a brand new project. A family website for family tree, chatting, and photo/story sharing activities. Lets work together to define the features/behaviours, tech stack, and how we will deploy it and manage it in a local environment. Start the design discussion</code></pre></figure>
+<p>The map got a mention in the 55 lines of requirements I pasted in underneath that.</p>
+
+<h2>How am I related to you?</h2>
+<p>My cousin and I shouldn’t have to wait for our parents and grandparents to sign up for a website to find out we’re cousins, so one of the first things we did was separate the accounts people used to log in from the profiles in the family tree.</p>
+<p>Fortunately one of my cousins had already done up the entire tree on paper back in the ’90s and even then it was over 250 pages long. A few of my aunts and I dug that out and started working our way through it. I had Claude do the data entry so when you signed up you could find yourself in the tree, claim your profile and look after it yourself.</p>
+<p>Claude had no trouble understanding how we were related. What we went back and forth on quite a bit was how much of that information to put in the database and how much to figure out when somebody pulled up a profile.</p>
+<p>Take the little family I made up below. If you’re logged in as Ava and you click on Bea, the site follows both branches of the tree back until it finds somebody you have in common. In this case you both go back two generations to get to your grandmother Dot, which makes Bea your first cousin.</p>
+<p>If you clicked on one of Bea’s kids instead, Dot would still be your grandmother but she’d be their great-grandmother. That extra generation on Bea’s side is where the “once removed” comes from in first cousin once removed.</p>
+<figure class="tree">
+<figcaption>Jo and Len are partners and each has a daughter from a previous relationship. <span hidden>Switch between Bea and Ava and keep an eye on Ivy.</span></figcaption>
+<div class="branches" role="group" aria-label="View relationships as">
+<svg viewBox="0 0 6 6" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M2 1V2H1V3M2 2H3V3M1 3V5M3 3V5M5 3V5"/>
+  <path class="partners" d="M3 3H5"/>
+</svg>
+<button aria-pressed="false">Dot<span>Grandmother</span></button>
+<button aria-pressed="false">May<span>Mother</span></button>
+<button aria-pressed="false">Jo<span>Aunt</span></button>
+<button aria-pressed="false">Len<span>Aunt’s partner</span></button>
+<button aria-pressed="true">Ava<span>You</span></button>
+<button aria-pressed="false">Bea<span>First cousin</span></button>
+<button aria-pressed="false">Ivy<span>No label</span></button>
+</div>
+<div class="key">Solid: parent and child · Dashed: partners</div>
+<output aria-live="polite">Ava → May → Dot → Jo → Len → Ivy. Ava can trace the connection to Ivy, but there’s no label for it here.</output>
+</figure>
+<h2>Two copies of the same husband</h2>
+<p>One of the first things I complained to Claude about was that I’d added my brother to the tree and couldn’t tell the site he was my brother. By the time we’d gone through a few more examples I was asking Claude to take the sibling relationships out of the data we were importing.</p>
+<p>Say I find out I’ve put somebody under the wrong set of parents. If I’ve also gone to the trouble of listing all their brothers and sisters, I’ve got two families’ worth of sibling relationships to straighten out. If I just change who their parents are, the site can give me a new list of siblings the next time I look at their profile.</p>
+<p>I’d just tried merging two profiles for the same person when I noticed the same spouse showing up twice. I figured I’d screwed something up with the merge until I started looking at other couples.</p>
+<figure class="chat"><figcaption>Me to Claude Code · February 15, 2026</figcaption>
+<pre><code>I just checked other marriages in the family tree, and it seems each person has doubled spouses. Probably because theres a double link, one for each direction.</code></pre></figure>
+<p>Using the family above, the script we wrote to populate the database recorded that Jo was Len’s partner and that Len was Jo’s partner. Either entry on its own made perfect sense to the code that built the tree, so it happily put Len on Jo’s profile twice and Jo on Len’s twice.</p>
+<p>We fixed that the same day by checking whether we’d already added somebody to the list of partners. Both records were still in the database though, which came back to bite us a week later.</p>
+<h2>Merging two profiles</h2>
+<p>To avoid creating a new profile for everybody every time we ran the import, we’d look them up first. For some reason we were only looking at profiles nobody had claimed, so as soon as you signed up and claimed yours, the next import would create another one for you complete with all the same relatives.</p>
+<p>Fixing the lookup stopped us from making more copies, but we still had to merge the ones we’d already made. Say I’m merging two profiles for Len and moving all the relationships over to the one I’m keeping. Before I copy over his relationship with Jo I need to know if it’s already there.</p>
+<table class="results">
+<caption>February 22 · How the merge handled an existing partnership</caption>
+<thead><tr><th scope="col">What the merge did</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><td>Look for Len → Jo.</td><td>We missed the partnership if it was recorded as Jo → Len.</td></tr>
+<tr><td>Look both ways and expect zero or one match.</td><td>The import had written both, so the merge crashed.</td></tr>
+<tr><td>Stop at the first match in either direction.</td><td>We knew we could skip the extra link without caring how many we found.</td></tr>
+</tbody>
+</table>
+<h2>How Ivy became Jo’s daughter-in-law</h2>
+<p>With stepparents we ran into almost the opposite problem. We’d explicitly told the site who everybody’s stepparents were, which made it easy enough to put “Stepmother” on a card. Unfortunately we were also following those links when we went looking for somebody’s ancestors, and at one point we managed to label a biological parent as a stepparent.</p>
+<p>On February 26 we got rid of the stored stepparent relationships altogether. We already knew Len was Ivy’s father and Jo was Len’s partner, so provided Jo wasn’t also listed as one of Ivy’s parents we could work out that she was Ivy’s stepmother.</p>
+<p>What we’d missed was a rule we’d written for in-laws. Adding “-in-law” to the end of a relationship works out pretty well for my wife’s brother, but look what happens when we do that to Len’s daughter.</p>
+<table class="results">
+<caption>Same family, two ways of looking up Ivy’s relationship to Jo</caption>
+<thead><tr><th scope="col">Which rule ran first</th><th scope="col">How the site labelled Ivy</th></tr></thead>
+<tbody>
+<tr><td>Find out how Ivy is related to Jo’s partner and tack “in-law” on the end.</td><td>Daughter-in-law</td></tr>
+<tr><td>Check whether Ivy is Jo’s stepchild before trying the in-law rule.</td><td>Daughter with a Step badge</td></tr>
+</tbody>
+</table>
+<p>We fixed the order of those checks the same day and added a test for it, but we had to draw the line somewhere. As far as Ava’s concerned Ivy is her cousin’s stepsister. If I add Ivy’s birth mother to the tree, what relation is she to Ava?</p>
+<p>At some point the English description of how we’re related is just me reading you the directions from one end of the tree to the other, so for the relationships we don’t have a name for we let you follow the path yourself.</p>
+
+<h2>Getting Claude to draw the tree</h2>
+<p>With seven people I can fit the whole tree on your phone. For my own family I wanted to be able to pick somebody and see just their immediate family. If I was looking at one of my cousins and wanted to see the rest of my aunt’s kids I could click on her and the tree would centre on her instead.</p>
+<p>It took a few revisions to get that working well and I was doing all the testing in the browser myself. When we started in February I was quite happy to let Claude do whatever it wanted to the code, but I still wanted to approve every command it ran on my machine.</p>
+<p>I remember being uncomfortable letting Claude start up a local web server and run tests against it. What surprised me when I went back through my history was how little time it took me to get over that.</p>
+<figure class="chat"><figcaption>Me to Claude Code · February 14, 2026</figcaption>
+<pre><code>Again, I will run the environment, test and validate. Your job is to write code</code></pre>
+<figcaption>Me to Claude Code · February 22, 2026</figcaption>
+<pre><code>You can apply terraform, and you can deploy the app by pushing to github. Monitor it via ghcli actions and awscli ecs.</code></pre></figure>
+<p>I couldn’t tell you if Claude was doing a better job than I expected or if I’d realized I was the bottleneck, but eight days later I was letting it make changes to my AWS infrastructure and deploy the site.</p>
+<p>The first version of the family tree was buggy and ugly so I had Claude try drawing it with a JavaScript library called Cytoscape. For all the access I’d given it by then, it still relied on me to open a browser and tell it what the damn thing looked like.</p>
+<figure class="chat"><figcaption>My feedback on the new tree · February 25, 2026 · excerpt</figcaption>
+<pre><code>It works but it's even uglier. 1) The avatars are extremely large and do not fit in the cards. 2) the cards are just using the first name</code></pre></figure>
+<p>Every time Claude changed something I’d go back in, click around the tree and try to explain what was wrong with it. I’m happy with how it turned out and I haven’t had any reason to revisit it, but I can’t imagine going through that process today.</p>
+<p>I’d probably have several agents try out different libraries in parallel and have each of them open a browser and use what they’d built. I’d much rather spend my time picking out the tree I like best than explaining to Claude that the pictures are bigger than the boxes it’s trying to put them in.</p>
+
+<h2>About that favour</h2>
+<p>By the time I shared the site with my family I’d built them a private social network. There’s no way I could have taken on a project that size without AI.</p>
+<p>People started claiming their profiles, uploading pictures and putting themselves on the map, and we even got a bit of use out of the message board. I’m still getting requests to claim profiles, including one from another cousin when I logged in to check on the site while writing this. Unfortunately I also had to mark someone in the tree as deceased.</p>
+<p>The cousin who wanted the map set up his profile and told me the site was awesome, but I never did ask him if he got his favour.</p>
+</article></main>
+<footer><a href="../cider-night/">← 10 / Cider Night</a><a href="../../">All posts</a></footer>
+<script src="tree.js"></script>
+</html>

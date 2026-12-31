@@ -12,6 +12,7 @@ Static project journal. The site lives at the repository root, with a custom dom
 - `articles/re-raise/` — restoring disappearing Slack notifications, with two simulations and an interactive event log
 - `articles/star-tracker/` — building a first Android app to track rewards, with an interactive Star Tracker demo
 - `articles/cider-night/` — two Discord experiments, with a Cider Night poll and a sortable complaint leaderboard
+- `articles/family-tree/` — building a private family network, with a fictional tree you can explore from seven perspectives
 - `audio/` — listening tests; CC0 source links are on the player page
 - `assets/` — project renders and the site stylesheet
 
