@@ -1,0 +1,32 @@
+.bot{background:#25262c;border-radius:.7rem;padding:clamp(.7rem,3vw,1.4rem);font:1rem/1.5 system-ui,sans-serif;color:#f3f4ff}
+.identity,.controls,.night{display:flex;align-items:center;gap:.55rem}
+.identity{font-weight:700;margin-bottom:.8rem}
+.identity img{width:2.5rem;border-radius:50%;border:none}
+.identity small{font-size:.65rem;background:#5360d1;border-radius:.25rem;padding:.1rem .3rem}
+.card{background:#313238;border-left:4px solid #e8b04b;border-radius:.35rem;padding:clamp(.65rem,2.6vw,1.2rem)}
+#status{color:#ffce79;font-weight:600}
+.night{justify-content:space-between;border-top:1px solid #505159;margin-top:.7rem;padding-top:.7rem}
+.night small{display:block;color:#c4c6d2}
+.controls{flex-wrap:wrap;margin-top:1rem}
+.bot button,.report button{font:inherit;color:inherit;font-weight:600;border:0;cursor:pointer}
+.bot button{background:#51545f;border-radius:.45rem;padding:.55rem .85rem;min-height:2.75rem;font-size:.92rem;white-space:nowrap}
+.bot button:hover{filter:brightness(1.18)}
+.bot .primary{background:#5059d5}
+.bot .yes{background:#146b49}
+.bot .maybe{background:#365eb8}
+#picker{margin-top:1rem;border-top:1px solid #505159}
+#dates{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem}
+#dates button{padding:.45rem .12rem;font-size:.85rem;white-space:normal}
+#dates span{display:block;font-weight:400}
+.stats{display:flex;justify-content:space-around;gap:.5rem;text-align:center;font:clamp(.72rem,2vw,.95rem)/1.4 var(--mono);margin-bottom:1rem}
+.stats b{display:block;color:var(--green);font-size:clamp(1.25rem,4vw,2rem)}
+.report td:not(:first-child),.report th:not(:first-child){text-align:right}
+.report button{padding:.65rem 0;background:none;text-decoration:underline;text-underline-offset:.2rem}
+.report [aria-sort=descending] button::after{content:" ↓"}
+.report [aria-sort=ascending] button::after{content:" ↑"}
+.report .me{color:var(--cyan);background:#11231c}
+@media(max-width:600px){
+  #dates{grid-template-columns:repeat(3,1fr)}
+  .bot button{padding:.45rem .6rem;font-size:.84rem}
+  .night{font-size:.88rem}
+}

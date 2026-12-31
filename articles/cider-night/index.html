@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="I asked Claude Code to get a few friends out for cider and figure out which of us bitched the most. I wouldn’t have bothered doing either job by hand.">
+<title>I wouldn’t have bothered building either of these | Lungdart</title>
+<link rel="icon" href="../../assets/prompt.svg">
+<link rel="stylesheet" href="../../assets/terminal.css">
+<link rel="stylesheet" href="cider.css">
+<header><a class="prompt" href="../../">~/lungdart $ <span class="cursor"></span></a><nav><a href="../../#posts">./posts</a></nav></header>
+<main><article>
+<div class="meta">10 / DISCORD</div>
+<h1>I wouldn’t have bothered building either of these</h1>
+<p>Would I have written a Discord bot to help a handful of guys figure out when they could get together for a drink? Or written software to go through nearly four years of our conversations to figure out which one of us bitched the most?</p>
+<p>Fuck no.</p>
+<p>So I asked Claude Code to do both.</p>
+<h2>Cider Night</h2>
+<p>A few of us used to work together at a startup where management was making some fairly odd decisions. We’d duck out after work on Fridays to have a few ciders and complain about them. We even had a dedicated Slack channel until we figured bitching about the boss in his own Slack probably wasn’t a great idea and moved it over to Discord.</p>
+<p>A few months later they laid most of us off. We kept in touch, got new jobs to complain about and between kids, moves, side gigs and consulting work we managed to go an entire year without getting out for cider.</p>
+<p>I think one of the guys suggested a bot to figure out when everybody was available. It took me one prompt to explain the problem to Claude and a few more to explain what I meant by simple.</p>
+<figure class="chat"><figcaption>My prompts to Claude Code · August 26, 2026 · excerpts</figcaption>
+<pre><code>I want to create a discord bot that can find availability times amongs a group of individualds, then suggest the best time slots for a meet up
+
+Don't try to make something that works for all cases. We are trying to find times for a few people to meet up for ciders here. Don't over complicate the design with options
+
+Remember, you are not designing something to be as simple to implement as possible. I don't care how much work you have to do. You're designing something specific for finding cider times, and to make it as enjoyable to use as possible.</code></pre></figure>
+<p>About 53 minutes after that first prompt I was already complaining about the message the bot was sending me every time I saved my answer.</p>
+<p>Now somebody types <code>/ciders</code> in Discord and we each pick the nights we’re available over the next two weeks. If somebody else has already suggested a night that works for me I can just hit “I’m in” and be done with it.</p>
+<figure id="poll" hidden>
+<div class="bot">
+<div class="identity"><img src="icon.svg" alt="">Cider Night <small>APP</small></div>
+<div class="card">
+<div id="status" role="status"></div>
+<div id="nights"></div>
+<div class="controls"><button id="pick" class="primary" aria-expanded="false" aria-controls="picker">Pick your nights</button><button id="full" aria-expanded="false" aria-controls="nights">Full results</button></div>
+<div id="picker" hidden>
+<p>Tap a night to cycle through no, yes and maybe.</p>
+<div id="dates"></div>
+<div class="controls"><button id="weekend">Fri + Sat</button><button id="clear">Clear all</button><button id="done" class="primary">Done</button></div>
+</div>
+</div>
+</div>
+<figcaption>Try it as the fifth person. The votes and names are made up. Nights with the most yeses win, then the most maybes, then the earliest date.</figcaption>
+</figure>
+<p>We went from zero outings in a year to three in about three months. I brought my wife along to one of them and she ended up leaving our table to go talk to strangers. Between the tech talk and all the AI shit we’d been playing with we might as well have been speaking an alien language.</p>
+<h2>The Whiner Leaderboard</h2>
+<p>Most of what we talk about in Discord these days is what we’ve been doing with AI and how much it’s changed. In October one of the guys came up with a way to put it to work on the original purpose of the channel.</p>
+<figure class="chat"><figcaption>Discord · October 27, 2026</figcaption>
+<pre><code>We should set an llm loose in here and calculate % of messages that are a complaint lol</code></pre></figure>
+<p>I asked Claude to get the messages out of Discord and at one point it came back with an analysis tool I’d have to supply with access to Discord myself. Getting access was the part I’d asked it to do in the first place.</p>
+<p>Once we got that sorted out I pasted in the suggestion and added this:</p>
+<figure class="chat"><figcaption>My prompt to Claude Code · October 27, 2026 · excerpt</figcaption>
+<pre><code>This started out as a complain about work channel. Go ahead and come up with some fun stats around that theme, and run them against the logs</code></pre></figure>
+<p>Four minutes later I was asking Claude to pretty it up and post the results back to the channel. Of the 52,889 messages we’d managed to send each other in a channel dedicated to complaining about work, less than 1% qualified as complaints about work.</p>
+<figure class="report">
+<div class="stats"><div><b>52,889</b>messages</div><div><b>5.4%</b>complaints</div><div><b>0.7%</b>work complaints</div></div>
+<table class="results">
+<caption>Whiner Leaderboard</caption>
+<thead><tr><th scope="col">Member</th><th scope="col" aria-sort="descending"><button data-col="1">Rate</button></th><th scope="col"><button data-col="2">Gripes</button></th></tr></thead>
+<tbody>
+<tr><td>The guy who asked</td><td>6.0%</td><td>923</td></tr>
+<tr><td>Friend B</td><td>5.7%</td><td>877</td></tr>
+<tr class="me"><td>Me</td><td>5.6%</td><td>689</td></tr>
+<tr><td>Friend C</td><td>4.6%</td><td>36</td></tr>
+<tr><td>Friend D</td><td>3.7%</td><td>322</td></tr>
+</tbody>
+</table>
+<figcaption>From the original Discord report, with names removed. Sort by the percentage of each person’s messages flagged as complaints or by the number of complaints.</figcaption>
+</figure>
+<p>The guy who suggested it won by both measures. I came third, although I’d have sworn I came second until I went back and looked.</p>
+<p>To give you an idea of how seriously you should take those numbers, the classifier counted the suggestion to measure how much we complain as a complaint. It also got me for “I’ve gotta lay off the complaining lol”.</p>
+<p>We got a kick out of it and somebody raised a perfectly valid concern about the methodology.</p>
+<figure class="chat"><figcaption>Discord · October 27, 2026</figcaption>
+<pre><code>I feel like my complaints spiral into sarcastic rants that the analysis maybe not be giving full weight to lol</code></pre></figure>
+<h2>Is it worth my time?</h2>
+<p>I used to have to answer that question before I started working on something. If I’d asked myself how much of my evening I was willing to spend writing a complaint classifier for a joke in Discord, you wouldn’t have a leaderboard to play with.</p>
+<p>I tried to get Claude to do pretty much the same thing as Cider Night for another group of friends, only this time we also had to agree on a time and a place. We got as far as arguing about why the bot needed a database before I got sick of dealing with Claude and gave up.</p>
+<p>Hell, I’d completely forgotten I had Claude build a pixel art editor to see if AI could generate usable animated sprite sheets. I barely tested it because I didn’t actually need any sprite sheets.</p>
+<details class="reports">
+<summary>A few more experiments I put down for one reason or another</summary>
+<ul>
+<li>My first attempt at vibe coding was an RPG in Python, FastAPI and HTMX. I honestly didn’t think AI could pull it off. The game works, and as the code got messier I got a lot of practice keeping Claude on track when it started making the same mistakes over and over again.</li>
+<li>In Token Crawl I had AI make up the dungeon as you explored it. The content was generic and the room images in particular sucked. I lost interest before I got around to trying to fix it.</li>
+<li>I had a security tool running on AWS that I was using to control which software packages I could install. The sticking point when I demoed it was getting people to trust some guy they’d never heard of with their software supply chain. By then I was back at work full time and decided to drop it.</li>
+<li>The household budget app worked great for the one month we actually stuck to making a budget.</li>
+<li>The missus asked for an app to run volleyball tournaments. The <a href="../software-factory/">software factory</a> gave us four copies of the same Manage Brackets button. We went back to Claude Code to finish it up but haven’t got around to trying the finished version yet.</li>
+</ul>
+</details>
+<p>What I like about this is how little I have to commit to an idea to find out if it’s going to work out. Even with software I’ve already got a pile of time into, I can give AI half an hour to take the whole codebase in a completely different direction on a branch. If I hate it I can throw the branch away.</p>
+<p>As far as I’m concerned the barrier to entry for trying this stuff has been annihilated. It used to be that the world was built by doers with knowledge, time and money. Now I’d argue it’s mostly doers with money. You still have to buy tokens and depending on what you’re making you might be paying for infrastructure, fabrication or shipping.</p>
+<p>If you’ve been waiting for an idea worth learning to use AI for, go look through your group chat for the last time somebody said “we should” and nobody did. Ask AI to take a crack at it and see how far you get.</p>
+<aside>“It is not your business to determine how good it is nor how valuable nor how it compares with other expressions.”<br><a href="https://www.themarginalian.org/2015/10/02/martha-graham-creativity-divine-dissatisfaction/">Martha Graham, as recalled by Agnes de Mille</a></aside>
+<p>I don’t think any of us have the right to deprive the universe of our own creations. Make the fucking thing and let the universe decide if it’s any good. Don’t make that decision on its behalf.</p>
+</article></main>
+<footer><a href="../star-tracker/">← 09 / Star Tracker</a><a href="../../">All posts</a></footer>
+<script src="cider.js"></script>
+</html>

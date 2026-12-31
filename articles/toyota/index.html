@@ -117,9 +117,9 @@
 <p>Claude skipped the one feature I’d gone on Discord to brag about and in the process got me to lie to my friends about how well it worked. Having to second guess whether Claude actually did what I asked is one of the reasons I’m <a href="../opencode/">leaving the Anthropic ecosystem</a>.</p>
 <p>The debug log I’d put in the app back in May came in handy in October when every request started coming back <code>403 Forbidden</code>. Toyota was expecting a different API key so once we figured that out it was a pretty simple fix.</p>
 <h2>Happy birthday</h2>
-<p>In November I decided I was going to get this thing working on my wife’s phone for her birthday. The three years of connected services we got with the car had run out so I’m paying Toyota about $10 a month now to start the car and find out where I parked it.</p>
+<p>I decided I was going to get this thing working on my wife’s phone for her birthday. The connected services we got with the car had run out so I’m paying Toyota about $10 a month now to start the car and find out where I parked it.</p>
 <p>I spent a couple of hours with Claude trying to make the app as bulletproof as I could. When the car wouldn’t start with the doors unlocked I was still under the impression this was something we’d had working back in May.</p>
-<figure class="chat"><figcaption>Claude Code · November 12 · excerpt</figcaption>
+<figure class="chat"><figcaption>Claude Code · excerpt</figcaption>
 <div class="thread"><p><b>Me</b>Sorry? What probe. This app was design specifically to start the car regardless of door lock by monitoring, locking, and restarting. Entire point of the rewrite. Its no longer working</p></div></figure>
 <p>That same <code>fireCommand</code> from May was still sending a start command without locking the doors first. When Toyota told us it had accepted the request all that meant was it had put it in a queue, so as far as my app was concerned everything had gone fine even when the car refused to start.</p>
 <p>Those notifications I was getting on my phone also show up in the inbox in the Toyota app, so we started checking that inbox from our app for the car’s response.</p>
