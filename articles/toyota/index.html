@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="My wife had to ask me to start her car. I spent a couple of hours with Claude Code building her a birthday present.">
+<title>I built my wife a remote starter for her birthday | Lungdart</title>
+<link rel="icon" href="../../assets/prompt.svg">
+<link rel="stylesheet" href="../../assets/terminal.css">
+<style>
+.thread{padding:1rem;font:.94rem/1.55 var(--mono)}
+.thread p{margin:0 0 1rem;padding-left:1.25rem}
+.thread p:last-child{margin:0}
+.thread b{display:block;margin-left:-1.25rem;color:var(--green)}
+.thread p:nth-child(even) b{color:var(--cyan)}
+.compare{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1rem}
+.remote{display:flex;flex-direction:column;gap:.8rem;border:1px solid var(--line);border-radius:1rem;padding:1rem;background:#101b19;font:1rem/1.5 system-ui,sans-serif}
+.remote h3{margin:0;font-size:1rem;color:inherit}
+.remote dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem;margin:0}
+.remote dd{margin:0;text-align:right;font-weight:600}
+.remote .state{flex:1;min-height:4.5em;margin:0}
+.remote .banner{display:flex;align-items:center;gap:.7rem;min-height:6.5rem;padding:.75rem;border-radius:.65rem;background:#20332f}
+.remote .banner strong{display:block;color:inherit}
+.banner span{font-size:.9rem}
+.remote[data-working] .banner{background:#1565c0;color:white}
+.remote[data-running] .banner{background:#216a37;color:white}
+.remote[data-working] .banner::before{content:"";flex:none;width:1.2rem;height:1.2rem;border:3px solid white;border-right-color:transparent;border-radius:50%}
+@media(prefers-reduced-motion:no-preference){.remote[data-working] .banner::before{animation:spin .9s linear infinite}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.remote[data-running] .banner::before{content:"✓";font-size:1.5rem;font-weight:bold}
+.remote small{font: .9rem var(--mono)}
+.remote button,.reset{cursor:pointer;font:inherit}
+.remote button{padding:.8rem;border:none;border-radius:.6rem;background:var(--green);color:#081811;font-weight:bold}
+.remote button:disabled{opacity:.65;cursor:default}
+.remote button:focus-visible{outline:3px solid currentColor;outline-offset:-6px}
+.old{background:repeating-linear-gradient(transparent 0 2px,#08141120 2px 3px),#b1bdbb;color:#171e24}
+.old button{background:#b11432;color:white}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.controls button{padding:.8rem .2rem}
+.controls button:not(:first-child){background:#374247}
+.old svg{width:100%;max-height:11rem;margin:auto}
+.old[data-running] .lamp{fill:#fff9af;filter:drop-shadow(0 0 5px #fff68c)}
+.readings{display:flex;justify-content:space-around;text-align:center;background:#192b28;border-radius:.65rem;padding:.7rem .3rem}
+.readings span{display:block;color:#bacdc7;font-size:.84rem}
+.readings b{font-size:1.25rem}
+.tires{font-size:.95rem;color:var(--green)}
+.remote .healthy,.remote:not(.old) .secured{color:var(--green)}
+.remote:not(.old) .doors:not(.secured){color:#ffc17a}
+.remote small{margin-top:auto}
+.old button:focus-visible{outline-color:white}
+.reset{background:none;border:0;color:var(--cyan);padding:.6rem 0;text-decoration:underline}
+.remote[data-running] .engine{color:var(--green)}
+.old[data-running] .engine{color:#073e22}
+</style>
+<header><a class="prompt" href="../../">~/lungdart $ <span class="cursor"></span></a><nav><a href="../../#posts">./posts</a></nav></header>
+<main><article>
+<div class="meta">06 / ANDROID</div>
+<h1>I built my wife a remote starter for her birthday</h1>
+<p>Up until my wife’s birthday the easiest way for her to start our Toyota without going outside was to ask me to do it.</p>
+<p>I’d get my phone out, open the Toyota app, hold the start button down for three seconds and wait the better part of 30 seconds for it to tell me it couldn’t start the car because the doors weren’t locked.</p>
+<p>We live in the fucking woods so I’m considerably more concerned about getting into a cold car than I am about whether or not the doors are locked.</p>
+<p>So I’d hold the lock button down, wait another 30 seconds for the doors to lock and go back to holding the start button down again.</p>
+<p>I could’ve pressed three buttons in a row and been perfectly happy with that. What drove me nuts was having to babysit the damned thing for two minutes while I’m trying to get my kid ready for school, feed the dogs and cats and get myself ready for work.</p>
+<p>If I put my phone in my pocket after I hit Lock I still have to remember to take it back out and start the car. I wanted to hit Start, put my phone away and assume the car would be warm by the time we got out there.</p>
+<h2>I think they sold me a pirated Toyota</h2>
+<p>When I went to pick up the car the guy at the dealership was having a hell of a time getting it set up in the app. I’d already bought the car and eventually had to tell him to stop so I could leave.</p>
+<p>You were supposed to be able to scan the VIN and it’d recognize your vehicle. Mine had apparently come as quite a surprise to Toyota.</p>
+<p>I suspect somebody screwed up registering it on their end. I eventually figured out some arse backwards way of getting it added to my account and couldn’t for the life of me tell you what I did. We never did get it working for my wife.</p>
+<p>If you read the <a href="../house-lights/">Christmas lights article</a>, I had about as much luck getting my car on my phone as I did a WiZ light bulb.</p>
+<h2>Somebody else’s car</h2>
+<p>In May a buddy of mine had just bought a Chevy Bolt and was trying to figure out how much charge he was getting overnight compared to what he was using on his commute. His app had stopped recording charging sessions and he wasn’t getting push notifications anymore.</p>
+<figure class="chat"><figcaption>Discord · May 20 · excerpts, names changed</figcaption>
+<div class="thread">
+<p><b>10:16 · Bolt owner</b>The app is really pissing me off</p>
+<p><b>10:21 · Me</b>Ai could make a new one</p>
+<p><b>10:21 · Friend</b>AI probably made the one they're using</p>
+<p><b>10:22 · Me</b>If AI made it it wouldn't suck that much</p>
+</div></figure>
+<p>I was trying to figure out if I could build him a better app for his Chevy when it dawned on me I didn’t have to put up with my own car’s shitty app either. At 10:53 that morning I asked Claude Code if we could clone the Toyota app, fix a few bugs and sideload it on my phone.</p>
+<figure class="chat"><figcaption>Same conversation, an hour later</figcaption>
+<div class="thread">
+<p><b>11:23 · Me</b>Claude already making me an alternative toyota app<br>Dope. Community already reversed engineered the toyota API</p>
+<p><b>12:37 · Bolt owner</b>I want a third party app for Chevy lol</p>
+</div></figure>
+<p>I hadn’t touched a line of code myself since October 2025. In seven months I’d built games and developed software at work entirely with coding agents and somehow it hadn’t occurred to me to use one to fix something that pissed me off in my day to day life.</p>
+<h2>Building the Android app</h2>
+<p>In my second message to Claude I explained the whole song and dance I had to go through to start the car and asked it to take care of locking the doors for me.</p>
+<p>The community had already done a bunch of the work figuring out how to talk to Toyota’s servers so we used Python to see what we could get back about my car and what we could get it to do. One of the things Claude tried was unlocking the doors and sending a start command to see if you even needed to lock them in the first place.</p>
+<figure class="chat"><figcaption>Claude Code · May 20 · my response to the test</figcaption>
+<div class="thread"><p><b>Me</b>I'm not at my car, but I got a deluge of notifications on my mobile device that the car was starting and stopping. I did notice there was some remote timeout notification at the end though.</p></div></figure>
+<aside>One thing I’d hoped to get back was the driving history. I used to be able to see the route I’d taken and how aggressively I’d accelerated, stopped and taken corners. By the time we went looking for it the endpoints were gone.</aside>
+<p>That evening we built an Android app that talks directly to Toyota’s servers using the same login process as the official app. What I didn’t realize at the time was that Claude had wired up the Lock and Start buttons independently. In the version we committed to Git you still had to press them both if the doors were unlocked.</p>
+<figure class="chat"><figcaption>Discord · May 20, 9:08 p.m.</figcaption>
+<div class="thread"><p><b>Me</b>It starts. Everything the old app can do this can do</p></div></figure>
+<p>Opening the Toyota app was like having a flash bang go off in your face with that big white screen. I’m more interested in whether I left a window down than I am in watching a painfully slow animation of a car I already own.</p>
+<p>In mine I can glance at the tire pressures, see how much gas I’ve got left and check the doors and windows while I’m starting the car.</p>
+<h2>Refreshing the screen</h2>
+<p>One of my pet peeves with a lot of software is I can be halfway through reading something when the app decides it’s time for a refresh and replaces everything I was reading with a spinner. Somebody went to the trouble of making all their network calls asynchronous and I’m still sitting here waiting for a network call.</p>
+<p>I ran into a version of this with my own app the first morning I used it.</p>
+<figure class="chat"><figcaption>Claude Code · May 21 · excerpt</figcaption>
+<div class="thread"><p><b>Me</b>Also during a refresh when the app starts, the old data is not there during the sync. It would be great if the data stays local and shown on screen until it is updated.</p></div></figure>
+<p>We ended up using a caching strategy called <em>stale-while-revalidate</em>. I keep a copy of the last vehicle status, telemetry, engine status and health report on the phone so even if the app hasn’t been running I can populate the screen from the local cache while I query Toyota in the background.</p>
+<p>Those are four separate API calls and I only replace the data for the ones that succeed. If I get an update on the door locks but the telemetry request times out I can still see what my tire pressures were the last time I checked.</p>
+<p>I had a similar gripe with the map. If I’m zoomed out looking around trying to figure out where the hell I parked, by all means update the position of the car when you get a new set of coordinates, but leave the map where I put it.</p>
+<p>By midmorning I had about an hour of my own time into the app and I was back on Discord explaining to everybody how much better my remote starter was.</p>
+<figure class="chat"><figcaption>Discord · May 21, 10:44 a.m.</figcaption>
+<div class="thread">
+<p><b>Me</b>Remote start is so much better now.</p>
+<p>Old method: hit the button, wait for car to get the message, wait for car to respond, wait for app to find out the doors aren't locked.. repeat 2 more times to lock then start.</p>
+<p>New method: press start. App handled the rest behind the scene. Car starts eventually</p>
+</div></figure>
+<p>Two minutes after I told everybody the app handled the rest behind the scenes, Claude committed this:</p>
+<figure class="chat"><figcaption>May 21, 10:46 a.m. · Screens.kt · d5ef961</figcaption>
+<pre><code>CompactBtn("Start", Modifier.weight(1f)) {
+    vm.fireCommand("engine-start")
+}</code></pre></figure>
+<p>All <code>fireCommand</code> did was send Toyota the start command and tell me whether they’d accepted the request. If the doors were unlocked I still had to lock them myself and try again, which was the whole fucking reason I’d asked Claude to build me an app in the first place.</p>
+<p>Claude skipped the one feature I’d gone on Discord to brag about and in the process got me to lie to my friends about how well it worked. Having to second guess whether Claude actually did what I asked is one of the reasons I’m <a href="../opencode/">leaving the Anthropic ecosystem</a>.</p>
+<p>The debug log I’d put in the app back in May came in handy in October when every request started coming back <code>403 Forbidden</code>. Toyota was expecting a different API key so once we figured that out it was a pretty simple fix.</p>
+<h2>Happy birthday</h2>
+<p>In November I decided I was going to get this thing working on my wife’s phone for her birthday. The three years of connected services we got with the car had run out so I’m paying Toyota about $10 a month now to start the car and find out where I parked it.</p>
+<p>I spent a couple of hours with Claude trying to make the app as bulletproof as I could. When the car wouldn’t start with the doors unlocked I was still under the impression this was something we’d had working back in May.</p>
+<figure class="chat"><figcaption>Claude Code · November 12 · excerpt</figcaption>
+<div class="thread"><p><b>Me</b>Sorry? What probe. This app was design specifically to start the car regardless of door lock by monitoring, locking, and restarting. Entire point of the rewrite. Its no longer working</p></div></figure>
+<p>That same <code>fireCommand</code> from May was still sending a start command without locking the doors first. When Toyota told us it had accepted the request all that meant was it had put it in a queue, so as far as my app was concerned everything had gone fine even when the car refused to start.</p>
+<p>Those notifications I was getting on my phone also show up in the inbox in the Toyota app, so we started checking that inbox from our app for the car’s response.</p>
+<p>Now when you press Start we check the last reported state of the doors. If they’re unlocked we send a lock command and wait for a new message in the inbox. Both “I locked the doors” and “The doors were already locked” are perfectly good answers as far as I’m concerned.</p>
+<p>If we thought the doors were locked and the car tells us otherwise when we try to start it, we lock them and try again.</p>
+<p>I can put my phone away as soon as I hit Start, but if I’m looking at it I can see what it’s doing in a big coloured banner at the top of the screen. If it can’t start the car I want the reason right there where my wife can see it without having to go digging through the logs.</p>
+<figure id="demo" hidden>
+<figcaption>Try Start on both phones and see which one you can put back in your pocket. Both cars are unlocked. Each 30-second wait takes two seconds here and a tap stands in for holding a button down.</figcaption>
+<div class="compare">
+<section class="remote old" aria-label="Original workflow">
+<h3>Toyota’s app</h3>
+<dl><dt>Doors</dt><dd class="doors">Unlocked</dd><dt>Engine</dt><dd class="engine">Off</dd></dl>
+<svg viewBox="0 0 320 146" role="img" aria-label="Silver SUV in profile">
+<defs>
+<linearGradient id="paint" x2="0" y2="1"><stop stop-color="#f6fafb"/><stop offset=".42" stop-color="#87949e"/><stop offset=".48" stop-color="#f6f9fa"/><stop offset=".78" stop-color="#9ca7ad"/><stop offset="1" stop-color="#424c58"/></linearGradient>
+<linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#627982"/><stop offset="1" stop-color="#142131"/></linearGradient>
+<g id="wheel"><circle r="25" fill="#15191d"/><circle r="18" fill="#778189" stroke="#30383c" stroke-width="3"/><circle r="12" fill="none" stroke="#dce0e3" stroke-width="10" stroke-dasharray="4 5.425"/><circle r="6" fill="#36434a"/></g>
+</defs>
+<ellipse cx="160" cy="128" rx="149" ry="8" fill="#142128" opacity=".28"/>
+<path d="M42 30L105 20H182L219 42" fill="none" stroke="#343f44" stroke-width="4"/>
+<path d="M15 101L22 52 37 33 29 27Q94 20 179 24Q200 26 237 56L286 66Q302 70 304 88L310 98 307 111 17 110Z" fill="url(#paint)" stroke="#404c58"/>
+<path d="M41 34Q100 26 178 30Q194 32 225 57L37 55Z" fill="url(#glass)" stroke="#172124" stroke-width="3"/>
+<path stroke="#172124" stroke-width="7" d="M91 30L85 56M156 29L155 57"/>
+<path stroke="#47545b" fill="none" d="M85 57L84 70 101 101H207L215 60M155 57V101M27 73L275 70"/>
+<path d="M99 64h14m53 0h14" stroke="#47545b" stroke-width="3"/>
+<path d="M14 97L37 96A29 29 0 0 1 94 103H226A29 29 0 0 1 283 99L309 94V111L280 114H37L14 109Z" fill="#26323a"/>
+<path d="M21 59L52 63 42 73H18Z" fill="#b1172e"/>
+<path class="lamp" d="M262 68L295 72 300 81H281Z" fill="#e4ecf4"/>
+<path d="M207 50h16l4 9-21 1Z" fill="#45545b"/>
+<use href="#wheel" x="65" y="104"/><use href="#wheel" x="255" y="104"/>
+</svg>
+<p class="state" role="status">Try starting the car.</p>
+<small>0 presses · 0 s</small>
+<div class="controls">
+<button type="button" value="start">Start</button>
+<button type="button" value="lock">Lock</button>
+<button type="button" value="unlock">Unlock</button>
+</div>
+</section>
+<section class="remote" aria-label="Replacement workflow">
+<h3>My app</h3>
+<div class="state banner" role="status" aria-atomic="true"><div><strong>Try starting the car.</strong><span></span></div></div>
+<div class="readings"><div><span>Fuel</span><b>68%</b></div><div><span>Range</span><b>487 km</b></div></div>
+<div class="readings tires" aria-label="Tire pressures in PSI">
+<div><span>Tires</span>PSI</div><div><span>FL</span>35</div><div><span>FR</span>35</div><div><span>RL</span>34</div><div><span>RR</span>35</div>
+</div>
+<dl><dt>Doors</dt><dd class="doors">Unlocked</dd><dt>Windows</dt><dd class="healthy">Closed</dd><dt>Engine</dt><dd class="engine">Off</dd></dl>
+<small>0 presses · 0 s</small>
+<button type="button">Start</button>
+</section>
+</div>
+<button class="reset" type="button">↻ Reset both</button>
+<figcaption>Simulated controls and vehicle data. Both apps wait just as long for each reply from the car.</figcaption>
+</figure>
+<p>After two unattended ten-minute runs Toyota won’t let you start the car again until somebody opens a door, closes it and locks it. We tried to get away with unlocking it and locking it again from the app but apparently you do have to go outside for that one.</p>
+<p>Once I was happy with it I installed the app on my wife’s phone and signed in with my account.</p>
+<p>We both use it now and she’s just happy she can start the damned car. I suspect she was a little disappointed her birthday present was virtual functionality rather than some big emotional display of love.</p>
+</article></main>
+<footer><a href="../house-lights/">← 05 / I just wanted to turn on Christmas</a><a href="../../">All posts</a></footer>
+<script src="demo.js"></script>
+</html>

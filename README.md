@@ -7,6 +7,7 @@ Static project journal. The site lives at the repository root, with a custom dom
 - `articles/lan-party/` — making games with the kids at sleepovers
 - `articles/software-factory/` — two experiments with autonomous development
 - `articles/house-lights/` — running Christmas lights locally, with an interactive roofline
+- `articles/toyota/` — replacing the Toyota app, with a side-by-side remote start simulation
 - `audio/` — listening tests; CC0 source links are on the player page
 - `assets/` — project renders and the site stylesheet
 
