@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Slack was clearing notifications on my phone before I could read them, so I built an Android app to put them back.">
+<title>My phone was gaslighting me | Lungdart</title>
+<link rel="icon" href="../../assets/prompt.svg">
+<link rel="stylesheet" href="../../assets/terminal.css">
+<link rel="stylesheet" href="demo.css">
+<header><a class="prompt" href="../../">~/lungdart $ <span class="cursor"></span></a><nav><a href="../../#posts">./posts</a></nav></header>
+<main><article>
+<div class="meta">08 / ANDROID</div>
+<h1>My phone was gaslighting me</h1>
+<p>Every once in a while I’d be looking right at my phone when a Slack notification would pop up and disappear before it was even finished animating onto the screen. If I was lucky I’d catch enough of somebody’s name to give me a rough idea of where to go looking for the message.</p>
+<figure class="demo" id="problem" hidden>
+<div class="controls">
+<button type="button">Send test notification</button>
+<label><input type="checkbox"> 20× slower</label>
+</div>
+<div class="screen" aria-hidden="true">
+<div class="clock">9:41</div>
+<div class="notice" hidden><small>Slack · now</small><b>Sam</b>Still on for cider Friday?</div>
+</div>
+<p role="status"></p>
+<figcaption>Try reading the message at normal speed before slowing it down.</figcaption>
+</figure>
+<p>I’m usually using a few computers at the same time with the same applications running on all of them. I use my phone to keep track of my notifications so I’ve got Slack set up to always send them to my phone regardless of what I’m doing on my computers.</p>
+<p>I noticed this sometime in 2025 and figured I probably had that particular conversation open on one of my laptops. As far as Slack was concerned I’d already read it and I was experiencing some particularly shitty eventually consistent UX.</p>
+<p>So now I have to go to whichever computer I think I was supposed to have read it on and dig through my DMs, threads and mentions to figure out who the hell was trying to get ahold of me.</p>
+<h2>All I wanted was a notification</h2>
+<p>I did some Googling to see if I could figure out what was triggering it. I’m still not sure, but I’m in good company over on Reddit.</p>
+<p>One person was watching <a href="https://www.reddit.com/r/Slack/comments/1qhs1rd/android_slack_notifications_are_immediately/">notifications disappear from their Android phone</a> with Slack running in the background on their desktop. In <a href="https://www.reddit.com/r/Slack/comments/13ez6dw/notifications_firing_on_mobile_result_in_dms/">another thread</a> people were reporting that their DMs were getting marked as read as soon as the notification hit their phone.</p>
+<p>By the time I sat down with Claude Code I had a pretty good idea of what I wanted to do about it.</p>
+<figure class="chat"><figcaption>Claude Code · September 23 · first prompt, excerpt</figcaption>
+<pre><code>We are not going to build an adroid OS replacement and port slack, instead I want a tool that monitors notification history, when slack posts and clears it, if the clear reason indicates it was because slack feels it was viewed elsewhere, I want it re-raised via the notification history app. If I clear it manually on my phone, I don't want it to re-raise.</code></pre></figure>
+<p>Somewhere in the design discussion we got into whether or not I wanted sticky notifications.</p>
+<figure class="chat"><figcaption>Claude Code · September 23</figcaption>
+<pre><code>No, I don't want or care for that. I want a notification. Just a notification. Thats the entire point of this, because slacks notifications are not notifications. I want something that goes on my phone, and stays there until I ack it. Thats it. thats all a notification is. It doesn't auto clear, its not "Sticky" its just a notification.</code></pre></figure>
+<p>We connected Claude to my Pixel 7a with <code>adb</code> to see what we could get out of the notification history. There wasn’t enough information there to figure out what was going on so we built an Android app to watch the notifications come and go in real time.</p>
+<p>In one of the cases we caught, Slack posted a notification and cancelled it about 126 milliseconds later.</p>
+<h2>Re-raise</h2>
+<figure class="demo" id="demo" hidden>
+<div class="controls">
+<button type="button">Try with Re-raise</button>
+<label><input type="checkbox"> 20× slower</label>
+</div>
+<div class="screen" aria-hidden="true">
+<div class="clock">9:41</div>
+<div class="notice" hidden><small>Slack · now</small><b>Sam</b>Still on for cider Friday?</div>
+<div class="notice copy" hidden><small>Re-raise · Slack</small><b>Sam</b>Still on for cider Friday?</div>
+</div>
+<p role="status"></p>
+<figcaption>Same simulated message, only this time Re-raise puts a copy back when Slack removes the original.</figcaption>
+</figure>
+<p>Android will tell a notification listener when an app posts a notification and when it removes one. The interesting bit for me was that when a notification goes away you get a reason code along with it.</p>
+<p>In this case the reason was <code>APP_CANCEL</code> which answered the question of who was clearing it. I’d have liked a little more detail along the lines of which laptop Slack thought I was sitting in front of at the time.</p>
+<p>Slack’s engineers actually explained how this works in a post about <a href="https://slack.engineering/building-android-conversation-bubbles/">building conversation bubbles on Android</a>.</p>
+<aside>“Since nobody wants to see their notification drawer full of notifications for Slack messages they’ve already read, we built a mechanism to cancel notifications as soon as their corresponding messages are read on any device.”</aside>
+<p>I might have to rename this blog nobody.net since apparently I’m the guy they’re talking about. I’d love to see somebody from Slack pop into either of those Reddit threads and explain to everybody that they’ve already read the fucking messages they’re trying to find.</p>
+<p>I still think having the conversation open on another computer explains some of them, but I’ve had it happen with conversations I didn’t have open anywhere.</p>
+<p>I never did figure out what was convincing Slack I’d read those messages, but once I knew which reason code to look for I could put the notifications back.</p>
+<p>Re-raise grabs a copy of the notification when it comes in, including what’s supposed to happen when you tap on it. If Slack takes it away we can post a new one with the same message and use Slack’s original tap action to take you to the right conversation.</p>
+<figure class="log">
+<figcaption>Sample event history · Select a row to inspect it. Times and message content are illustrative.</figcaption>
+<details>
+<summary><time>09:41:03.000</time><b>Posted</b><span>Slack</span></summary>
+<dl><dt>App</dt><dd>com.Slack</dd><dt>Title</dt><dd>Sam</dd><dt>Message</dt><dd>Still on for cider Friday?</dd><dt>Group summary</dt><dd>No</dd></dl>
+<p>Re-raise saves the text and holds on to the tap action while the original notification is active.</p>
+</details>
+<details open>
+<summary><time>09:41:03.126</time><b>Removed</b><span>Slack</span></summary>
+<dl><dt>Reason</dt><dd>8 · APP_CANCEL</dd><dt>Lifetime</dt><dd>126 ms</dd><dt>Re-raised</dt><dd>Yes</dd></dl>
+<p>Slack cancelled its own notification. The code doesn’t say why Slack decided to do that.</p>
+</details>
+<details>
+<summary><time>09:41:03.129</time><b>Posted</b><span>Re-raise</span></summary>
+<dl><dt>App</dt><dd>net.lungdart.reraise</dd><dt>Source</dt><dd>Slack</dd><dt>Message</dt><dd>Still on for cider Friday?</dd></dl>
+<p>The copy belongs to Re-raise, so Slack cancelling its own notifications won’t remove it.</p>
+</details>
+<details>
+<summary><time>09:43:17.442</time><b>Removed</b><span>Re-raise</span></summary>
+<dl><dt>Reason</dt><dd>2 · CANCEL</dd><dt>Lifetime</dt><dd>134,313 ms</dd><dt>Re-raised</dt><dd>No</dd></dl>
+<p>In this example I swiped it away myself. Re-raise also ignores its own notifications so it can’t get into a loop.</p>
+</details>
+</figure>
+<p>To test it without having to wait for Slack to do it again we built a second Android app called Gaslight. Its entire purpose in life is to send you a notification and take it back 150 milliseconds later.</p>
+<h2>Getting notified twice</h2>
+<p>For the first couple of weeks I wasn’t missing any more Slack notifications but I was getting some of them twice. I’d also get the odd one back that I’d already seen and was perfectly happy to have go away.</p>
+<figure class="chat"><figcaption>Claude Code · October 5</figcaption>
+<pre><code>The app is working great! One problem is I'm getting some double taps. Go ahead and take a look, I suspect if we filter by clears for msgs that are less than 1s old or something like that it should work, but don't let me colour your findings</code></pre></figure>
+<p>Turns out there was a group summary in the mix as well. As far as I could tell I was getting one message on my phone, but Re-raise could see both the notification for the message and a summary of the group containing that same message. We were putting them both back.</p>
+<p>We started ignoring group summaries and only putting notifications back if the app cancelled them within a second of posting them. I haven’t had any more duplicates and I can live with the odd false positive.</p>
+<p>I figure I’ve got a few hours of my own time into the whole thing. Slack’s the only app I’ve ever bothered turning on Re-raise for, but the notification history I’d asked Claude for in that first prompt keeps track of every app on my phone.</p>
+<h2>Did my alarm actually go off?</h2>
+<p>On October 30, 2026 I got Claude to dig through that same history to see what the hell happened to my 7:00 and 7:30 alarms.</p>
+<p>I use alarms to remind me to give my pet their medication, get my kid dressed and get him out the door in time for the bus. I’d been missing quite a few of them and I could’ve sworn neither one had gone off that morning.</p>
+<figure class="chat"><figcaption>Claude Code · October 30 · excerpts</figcaption>
+<pre><code>None of my alarms went off this morning. Can you tell me why
+
+Alarms were at 7am and 730am
+
+If you need more information there is a "reraise" app that does catalog all notifications, since I have issues with them elsewhere</code></pre></figure>
+<p>I’d seen people online complaining about alarms not going off on their Pixels and I could remember a few occasions where I couldn’t find a corresponding notification in the history. What surprised me was how often there <em>was</em> one.</p>
+<figure class="chat"><figcaption>Claude Code · October 30</figcaption>
+<pre><code>"Clock app removed the banner itself, which is what happens after Stop is tapped." Does this mean you are assuming i reflexivly stopped it? Or you have proof of me acting on it</code></pre></figure>
+<p>I ran into the same problem I had with Slack. Knowing the Clock app removed the notification didn’t tell me whether I’d tapped Stop or even if the phone made a sound.</p>
+<p>If I had to guess I’d say more than half the time I was clearing the alarm myself without thinking about it. I’d be on my phone watching a video or something, dismiss the alarm because I was going to do whatever it was in a minute and promptly forget about it.</p>
+<p>I used to think snoozing an alarm for ten minutes was pretty useless if I was going to do the thing in a minute or I didn’t need to do it for another half hour. Now I’ll either snooze it or walk around with the alarm going off in my pocket until I’ve done whatever it is I set the alarm for. Then I’ll hit Done.</p>
+<p>Slack’s still pulling notifications off my phone so I’m still running Re-raise and I’m happy to report I’m no longer missing any of them.</p>
+<p>I probably still won’t respond to my coworkers, but now it’s on purpose.</p>
+</article></main>
+<footer><a href="../gas-prices/">← 07 / Gas prices</a><a href="../../">All posts</a></footer>
+<script src="demo.js"></script>
+</html>

@@ -36,16 +36,16 @@ dd:last-child{margin-bottom:0}
 <p>That first Christmas went fine. I had them on a timer and every evening they’d turn on in the right colours. Then I’d have to get my phone out, open the LIFX app and start the animation. If I went any amount of time between holidays without doing it I’d have to figure out how to do it again.</p>
 <p>Sometime in May it occurred to me I could probably get Claude Code to build me an Android app I liked better.</p>
 <figure class="chat"><figcaption>Claude Code · May 23 · excerpt</figcaption>
-<pre><code><b>Shawn</b>   Ideally I'd like to be able to set a "gradient" with as many nodes as possible, remember photoshops gradient selector, where you can have 2 or more nodes of any colour and it would interperlate? Something like that.</code></pre></figure>
+<pre><code><b>Me</b>      Ideally I'd like to be able to set a "gradient" with as many nodes as possible, remember photoshops gradient selector, where you can have 2 or more nodes of any colour and it would interperlate? Something like that.</code></pre></figure>
 <p>We built the Android app and it did exactly what I’d asked for. I could pick my colours, move them around on the gradient, set the brightness, pick an animation, adjust the speed and save the whole works.</p>
 <p>Have you ever tried to use Photoshop’s gradient editor on a phone?</p>
 <p>I used it for a while. It was honestly worse than the LIFX app and I went back to using theirs.</p>
 <h2>What I actually wanted on my phone</h2>
 <p>By the end of November I’d worked up the ambition to have another go at it. I was trying to explain to Claude what I wanted on the main screen of the app.</p>
 <figure class="chat"><figcaption>Claude Code · November 28 · excerpts</figcaption>
-<pre><code><b>Shawn</b>   We have some smart plugs we'll onboard later, so we can just "Turn on christmas".
+<pre><code><b>Me</b>      We have some smart plugs we'll onboard later, so we can just "Turn on christmas".
 
-<b>Shawn</b>   I could have 500 lights but it doesn't matter does it? We're controlling everything at once</code></pre></figure>
+<b>Me</b>      I could have 500 lights but it doesn't matter does it? We're controlling everything at once</code></pre></figure>
 <p>I knew exactly what I wanted the pot lights to do. They’d been doing it all fucking summer.</p>
 <p>I wanted to sit down once, figure out what looked good on the house, decide which plugs should come on with it and save that as Christmas. The next time I opened the app, Christmas should be right there. Ideally I’d put it on a schedule and wouldn’t have to open the app at all.</p>
 <p>One of the things I wanted to do was mix a couple of effects together. Claude told me the lights could only run one effect at a time and we’d need something running all the time to do the animations I wanted. I pointed out that I could start Aurora in the LIFX app, close the app and the lights would keep going.</p>
@@ -53,20 +53,20 @@ dd:last-child{margin-bottom:0}
 <h2>Put your phone in airplane mode</h2>
 <p>I started Aurora and Claude queried the lights. The colours were changing from one reading to the next but the controller reported it wasn’t running an effect.</p>
 <figure class="chat"><figcaption>Claude Code · November 28</figcaption>
-<pre><code><b>Shawn</b>   Airplane mode
+<pre><code><b>Me</b>      Airplane mode
 
 <b>Claude</b>  With the phone offline, the light has stopped changing: three readings a second apart came back identical. That suggests your phone was keeping Aurora going in the background. Does it look frozen outside too?
 
-<b>Shawn</b>   I'm not outside, and its not night.
+<b>Me</b>      I'm not outside, and its not night.
 
 <b>Claude</b>  Fair enough, then the readings will have to do. Turn airplane mode off, and if the colours start moving again when the phone reconnects, that confirms the phone is driving Aurora.
 
-<b>Shawn</b>   Airplane mode off, but not on wifi</code></pre></figure>
+<b>Me</b>      Airplane mode off, but not on wifi</code></pre></figure>
 <p>The colours started changing again.</p>
 <p>My phone was on the cellular network. As far as we could tell I was animating the lights on the front of my house over the internet. We didn’t trace the traffic to see exactly how it got there.</p>
 <p>I can remember coming home on several occasions, seeing the lights sitting there static and wondering what the hell was wrong with them now. I spend most of my time inside the house so I have no idea how often they were actually animating.</p>
 <figure class="chat"><figcaption>Claude Code · November 28</figcaption>
-<pre><code><b>Shawn</b>   Homelab it is. Better automation that way. Phone is the controller, only works from the same network. AND we block those lights from the internet</code></pre></figure>
+<pre><code><b>Me</b>      Homelab it is. Better automation that way. Phone is the controller, only works from the same network. AND we block those lights from the internet</code></pre></figure>
 <h2>Move + Twinkle</h2>
 <p>Here’s what I ended up running this Christmas. The red and green move along the house and every once in a while the odd bulb sparkles white like a star.</p>
 <figure>
@@ -184,7 +184,7 @@ dd:last-child{margin-bottom:0}
 <p>I spent several days trying to keep it on track, getting it to check the things it was telling me and occasionally finding out it’d flat out lied to me about what it had done.</p>
 <p>There’s a bit of overhead involved in running the tests too.</p>
 <figure class="chat"><figcaption>Claude Code · November 29</figcaption>
-<pre><code><b>Shawn</b>   Not really. I buried it behind the TV again and the wife is watching TV. It would require kicking her off, moving all the christmas decorations down moving the fireplace. Again, you said you were done man. You fucked me here.</code></pre></figure>
+<pre><code><b>Me</b>      Not really. I buried it behind the TV again and the wife is watching TV. It would require kicking her off, moving all the christmas decorations down moving the fireplace. Again, you said you were done man. You fucked me here.</code></pre></figure>
 <p>At least half a dozen times I put things back together on Claude’s say-so and had to go get at them again. I figure I’ve got about 24 hours of my own time into this project and by the end of it I’d run out of steam.</p>
 <h2>Christmas 2026</h2>
 <dl>
@@ -201,7 +201,7 @@ dd:last-child{margin-bottom:0}
 <figure class="chat"><figcaption>OpenCode · December 30</figcaption>
 <pre><code><b>GPT</b>     Why didn't you use Home Assistant? I suspect that's going to be the first question a lot of readers ask.
 
-<b>Shawn</b>   WTF is home assistant?</code></pre></figure>
+<b>Me</b>      WTF is home assistant?</code></pre></figure>
 <p>That’s the first time I’d heard of it.</p>
 <p>We went back through the Claude Code sessions and found one mention of Home Assistant in passing while discussing a completely different plug. At no point did Claude suggest I have a look at it before we went ahead and built a home automation server.</p>
 <p>Apparently <a href="https://www.home-assistant.io/">Home Assistant</a> already has local integrations for both <a href="https://www.home-assistant.io/integrations/lifx/">LIFX</a> and <a href="https://www.home-assistant.io/integrations/wiz/">WiZ</a>. I’d absolutely have tried it. I suspect I’d still have ended up writing the animation code and I have no idea how much of the grief with the WiZ bulbs it would’ve saved me.</p>
