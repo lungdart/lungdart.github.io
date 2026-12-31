@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="820" height="640" viewBox="0 0 820 640">
-  <title>Rev 08 input jack and wire clearance</title>
+  <title>Rev 01 input jack and wire clearance</title>
   <desc>Section looking along the jack axis. Three wires run under the jack with at least 3.25 mm clearance. The space above the jack is empty.</desc>
   <rect width="820" height="640" fill="#101b25"/>
   <g font-family="DejaVu Sans, sans-serif" fill="#e9f0f4" font-size="19">
-    <text x="36" y="43" font-weight="bold" font-size="24">LUNG DRIVE  /  08     Input jack cross-section</text>
+    <text x="36" y="43" font-weight="bold" font-size="24">LUNG DRIVE  /  01     Input jack cross-section</text>
     <path fill="#345474" d="M36 70H440V112H36Z"/>
     <text x="475" y="98">Enclosure roof</text>
     <circle cx="245" cy="265" r="117" fill="#415160" stroke="#aabecb" stroke-width="2"/>
