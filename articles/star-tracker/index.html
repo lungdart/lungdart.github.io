@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="My six-year-old earned $100 reading manga. I spent about an hour building my first mobile app to keep track of what I owe him.">
+<title>My first mobile app is a bank for a six-year-old | Lungdart</title>
+<link rel="icon" href="../../assets/prompt.svg">
+<link rel="stylesheet" href="../../assets/terminal.css">
+<link rel="stylesheet" href="tracker.css">
+<header><a class="prompt" href="../../">~/lungdart $ <span class="cursor"></span></a><nav><a href="../../#posts">./posts</a></nav></header>
+<main><article>
+<div class="meta">09 / ANDROID</div>
+<h1>My first mobile app is a bank for a six-year-old</h1>
+<p>I told my six-year-old I’d give him 100 stars if he wanted to try reading the first volume of <em>Dragon Ball Super</em> from cover to cover. He read the whole damn thing and since a star is worth a buck in our house I owed him $100.</p>
+<p>My wife and I had wanted to do some variation of a star chart for a while. We both have ADHD and the odds of either one of us keeping up with putting stickers on a chart every time the kid brushed his teeth were pretty slim. I practically live on a computer so I figured I’d have a much easier time keeping track of it on my phone.</p>
+<p>I had a look through the Play Store and most of what I found was riddled with ads, had a premium version or did a whole bunch of stuff I didn’t need. We just tell him what he can earn stars for and how many he’ll get. All I need on my end is a number I can add to when he does it and subtract from when he spends them.</p>
+<h2>My first mobile app</h2>
+<p>In January 2026 I got Claude Code to help me build Star Tracker. To give you an idea of how much experience I had with mobile development at the time, here’s where I got stuck testing it.</p>
+<figure class="chat"><figcaption>Claude Code · January 6, 2026</figcaption>
+<pre><code>"Close and re-open" how do I do that? Buddy remember, I have 0 LITERALLY 0 experience with mobile dev. I don't even come from web dev. I build CLI tools and backend APIs, I mostly write python bash and yaml. lol.</code></pre></figure>
+<p>Once I got it running I had a few opinions about the UI, particularly about who got to decide how many stars something was worth.</p>
+<figure class="chat"><figcaption>Claude Code · January 6, 2026</figcaption>
+<pre><code>Looks good. A few tweaks. Increment numbers should be customizable, not a random selection of numbers that seem right. I should be able to add 17 with one button if I want. Having the kids name there would be a nice touch as well.</code></pre></figure>
+<p>I’m calling my son Sam for this demo so I can keep his real name off the internet. If you want to give him 17 stars for cleaning his room, set the number between the little buttons to 17 and hold down the big green one. Most of the time you can skip typing in a reason and just tap the button.</p>
+<figure id="example" hidden>
+<div class="tracker">
+<div class="title">Star Tracker</div>
+<strong>Sam (alias)</strong>
+<div class="star" aria-hidden="true">★</div>
+<output id="balance" aria-label="Star balance">24</output>
+<div class="stepper">
+<button id="less" aria-label="Decrease amount">−</button>
+<input id="amount" aria-label="Number of stars" type="number" min="1" max="100" value="1" inputmode="numeric">
+<button id="more" aria-label="Increase amount">+</button>
+</div>
+<div class="actions">
+<button class="spend" data-sign="-1"><span aria-hidden="true">−</span><b>−1</b></button>
+<button class="earn" data-sign="1"><span aria-hidden="true">+</span><b>+1</b></button>
+</div>
+<label class="ask"><input type="checkbox" id="ask"> Ask for a reason on tap</label>
+<div class="heading">History <button id="reset">Reset demo</button></div>
+<ol id="history" aria-label="Star transactions" tabindex="0"></ol>
+</div>
+<figcaption>Interactive recreation with a made-up name, balance and history. Tap green to earn stars or red to spend them. A long press lets you add a note. Nothing gets saved.</figcaption>
+<dialog id="note">
+<form>
+<label for="reason"></label>
+<input id="reason" placeholder="Reason (optional)" maxlength="120" autofocus>
+<div><button type="button" id="cancel">Cancel</button><button>Confirm</button></div>
+</form>
+</dialog>
+</figure>
+<p>The whole thing lives on my phone and I’m the only one who can change the balance. I’d say I spent an hour tops getting it built.</p>
+<h2>How hard could it be to put it on the Play Store?</h2>
+<p>I figured if it worked for me there were probably a few other parents who’d get some use out of it. Having just finished complaining about all the ads in everybody else’s apps I got Claude to tuck a little banner ad down at the bottom of mine in the hopes it might buy me the odd coffee.</p>
+<p>By January 7 I’d managed to get it into internal testing on Google Play and verified the ads worked, so I asked Claude what I had to do to release it.</p>
+<figure class="chat"><figcaption>Claude Code · January 7, 2026</figcaption>
+<pre><code>Ahh crap. Looks like I need 12 closed testers for 14 days to review the app before I'm allowed to launch it in production</code></pre></figure>
+<p>I’d already spent more time trying to figure out how to publish the damn thing than I’d spent building it. Finding a dozen people to test a glorified counter for two weeks was more effort than I was willing to put into getting that coffee, so I never published it.</p>
+<h2>What can I do to earn more stars?</h2>
+<p>I’m still using that original version almost every day. He earns stars for things like brushing his teeth, cleaning his room and reading, although he doesn’t generally get a hundred bucks for it.</p>
+<p>We speak English at home and he goes to a French school so at six he’s learning to speak, read and write in two languages. We give him stars for speaking French at home and for doing math, which he’s already really good at.</p>
+<p>Every once in a while he’ll ask me what his balance is. Most of it goes towards Roblox, but sometimes we’ll be out shopping and he’ll see a plushie or a toy he wants. If he needs more stars he’ll start asking us for things he can do to earn them.</p>
+<p>I got a fair bit out of that hour myself. A few months after asking Claude how to close and reopen a mobile app I was comfortable enough building one that I made my wife a <a href="../toyota/">remote starter for her birthday</a>. By September I was <a href="../re-raise/">writing Android apps</a> just because Slack was pissing me off.</p>
+</article></main>
+<footer><a href="../re-raise/">← 08 / Re-raise</a><a href="../../">All posts</a></footer>
+<script src="tracker.js"></script>
+</html>

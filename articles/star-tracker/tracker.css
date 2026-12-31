@@ -1,0 +1,37 @@
+#example{--gold:#765900;--paper:#fff8f2;color-scheme:light}
+.tracker,#note{background:var(--paper);color:#211b16;font:1rem/1.4 system-ui,sans-serif;border:0;border-radius:1.6rem;width:min(100%,22rem);margin:auto;padding:1.25rem 0 .6rem}
+.tracker{position:relative;z-index:2;text-align:center}
+#example button,#example input{font:inherit;cursor:pointer;color:inherit}
+#example button{border:none;background:none;min-height:2.75rem;padding:0 .8rem;touch-action:manipulation;user-select:none;-webkit-touch-callout:none}
+.tracker strong,.star,#balance{display:block;color:var(--gold);line-height:1.2}
+.tracker strong{margin:1.4rem 0 .35rem;font-size:1.4rem}
+.star{font-size:4rem}
+#balance{font-size:3rem;font-weight:bold}
+.stepper,.actions,.ask,.heading{display:flex;align-items:center;justify-content:center;gap:1rem;margin:1.1rem 0}
+#example .stepper button{background:var(--gold);color:white;border-radius:50%;width:2.75rem;font-size:1.5rem;padding:0}
+#example button:disabled{opacity:.35;cursor:default}
+#example #amount{background:none;text-align:center;width:5rem;padding:.55rem 0;border:1px solid #83796f;border-radius:.5rem;appearance:textfield;font-size:1.25rem;font-weight:bold;cursor:text}
+#amount::-webkit-inner-spin-button,#amount::-webkit-outer-spin-button{appearance:none}
+.actions{gap:3rem}
+#example .actions button{width:5.25rem;height:5.25rem;border:2px solid;border-radius:1rem}
+#example .spend{background:#ffe7df;color:#c6251d}
+#example .earn{background:#e9f3e0;color:#17752a}
+.actions span{display:block;font-size:2rem;line-height:1.1}
+#example button:active:not(:disabled){filter:brightness(.85)}
+.ask,.heading{font-size:.9rem;margin:0;gap:.35rem}
+.ask{cursor:pointer;padding:.25rem 0 .85rem;accent-color:var(--gold)}
+.heading{justify-content:space-between;border-top:1px solid #d0c9bf;padding:0 .5rem 0 1.1rem;font-weight:600}
+#example #reset{color:var(--gold)}
+#history{margin:0;padding:0 1rem;text-align:left;list-style:none;height:10rem;overflow:auto;font-size:.9rem}
+#history li{padding:.4rem 0 .5rem 2rem}
+#history b::before{content:"★";float:left;margin-left:-2rem;font-size:1.2rem}
+#history b{background:none!important;margin-right:.65rem}
+#history small{color:#685e55}
+#history i{display:block;margin-top:.15rem}
+#example figcaption{margin:1rem auto 0;max-width:32rem}
+#note{width:min(90%,19rem);padding:1.5rem;background:#f4e9da}
+#note::backdrop{background:#0008}
+#note label{font-size:1.3rem}
+#note #reason{width:100%;padding:.8rem;background:none;border:2px solid var(--gold);border-radius:.3rem;margin:1rem 0;cursor:text}
+#note form div{text-align:right}
+#note button:last-child{background:var(--gold);color:white;border-radius:2rem}

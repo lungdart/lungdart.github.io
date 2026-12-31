@@ -10,6 +10,7 @@ Static project journal. The site lives at the repository root, with a custom dom
 - `articles/toyota/` — replacing the Toyota app, with a side-by-side remote start simulation
 - `articles/gas-prices/` — testing whether gas prices rise faster than they fall, with interactive charts
 - `articles/re-raise/` — restoring disappearing Slack notifications, with two simulations and an interactive event log
+- `articles/star-tracker/` — building a first Android app to track rewards, with an interactive Star Tracker demo
 - `audio/` — listening tests; CC0 source links are on the player page
 - `assets/` — project renders and the site stylesheet
 
