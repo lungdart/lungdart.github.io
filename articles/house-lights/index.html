@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="I built a server and an Android app to run my Christmas lights. The lights look great. I still have to plug in the decorations myself.">
+<title>I just wanted to turn on Christmas | Lungdart</title>
+<link rel="icon" href="../../assets/prompt.svg">
+<link rel="stylesheet" href="../../assets/terminal.css">
+<style>
+#house{display:block;width:100%}
+.controls:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:.8rem;background:#11231c;font:1rem var(--mono);accent-color:var(--green)}
+.controls label{display:flex;align-items:center;gap:.45rem}
+.controls button{font:inherit;background:transparent;border:1px solid;color:var(--green);padding:.4rem .8rem;cursor:pointer}
+.controls input[type=range]{width:7rem}
+dl{border-block:1px solid var(--line);padding:1rem 0}
+dt{font:1rem var(--mono);color:var(--cyan)}
+dd{margin:.25rem 0 1rem}
+dd:last-child{margin-bottom:0}
+.flow{display:block;width:100%;max-width:38rem;margin:auto;background:#0e1915;border:1px solid var(--line);font:18px system-ui,sans-serif;text-anchor:middle;fill:#deebe3}
+.flow rect{fill:#11231c;stroke:#487163}
+.flow .node{fill:var(--green);font-weight:600}
+.flow .wire{fill:none;stroke:var(--cyan);stroke-width:2;marker-end:url(#arrow)}
+.flow .guide{stroke:#487163;stroke-dasharray:5 5}
+.flow .data{fill:#ffbf88}
+</style>
+<header><a class="prompt" href="../../">~/lungdart $ <span class="cursor"></span></a><nav><a href="../../#posts">./posts</a></nav></header>
+<main><article>
+<div class="meta">05 / HOME AUTOMATION</div>
+<h1>I just wanted to turn on Christmas</h1>
+<p>Every once in a while in the middle of the summer I’d come home in broad daylight and the pot lights on the front of my house would be flashing red and green. I’d left the light switch on.</p>
+<p>They were WiZ smart bulbs. I’d bought them and a few smart plugs over the course of a couple of Christmases specifically because I didn’t have to buy anything else to control them. They’d work great for a few months, disappear from the app and it’d take several attempts per device and a considerable amount of cursing to get them paired again.</p>
+<p>It was considerably easier to leave them programmed for Christmas and turn the switch off.</p>
+<h2>The expensive knock-offs</h2>
+<p>Christmas 2025 my wife wanted the permanent outdoor lights everybody was putting on their houses. We went to the hardware store to get a set of Govee lights and they were sold out. They had the LIFX knock-offs so we bit the bullet and bought those instead.</p>
+<p>I say knock-offs. They were still fucking expensive.</p>
+<p>That first Christmas went fine. I had them on a timer and every evening they’d turn on in the right colours. Then I’d have to get my phone out, open the LIFX app and start the animation. If I went any amount of time between holidays without doing it I’d have to figure out how to do it again.</p>
+<p>Sometime in May it occurred to me I could probably get Claude Code to build me an Android app I liked better.</p>
+<figure class="chat"><figcaption>Claude Code · May 23 · excerpt</figcaption>
+<pre><code><b>Shawn</b>   Ideally I'd like to be able to set a "gradient" with as many nodes as possible, remember photoshops gradient selector, where you can have 2 or more nodes of any colour and it would interperlate? Something like that.</code></pre></figure>
+<p>We built the Android app and it did exactly what I’d asked for. I could pick my colours, move them around on the gradient, set the brightness, pick an animation, adjust the speed and save the whole works.</p>
+<p>Have you ever tried to use Photoshop’s gradient editor on a phone?</p>
+<p>I used it for a while. It was honestly worse than the LIFX app and I went back to using theirs.</p>
+<h2>What I actually wanted on my phone</h2>
+<p>By the end of November I’d worked up the ambition to have another go at it. I was trying to explain to Claude what I wanted on the main screen of the app.</p>
+<figure class="chat"><figcaption>Claude Code · November 28 · excerpts</figcaption>
+<pre><code><b>Shawn</b>   We have some smart plugs we'll onboard later, so we can just "Turn on christmas".
+
+<b>Shawn</b>   I could have 500 lights but it doesn't matter does it? We're controlling everything at once</code></pre></figure>
+<p>I knew exactly what I wanted the pot lights to do. They’d been doing it all fucking summer.</p>
+<p>I wanted to sit down once, figure out what looked good on the house, decide which plugs should come on with it and save that as Christmas. The next time I opened the app, Christmas should be right there. Ideally I’d put it on a schedule and wouldn’t have to open the app at all.</p>
+<p>One of the things I wanted to do was mix a couple of effects together. Claude told me the lights could only run one effect at a time and we’d need something running all the time to do the animations I wanted. I pointed out that I could start Aurora in the LIFX app, close the app and the lights would keep going.</p>
+<p>There’s a great big controller mounted outside. I’d assumed that’s what it was for.</p>
+<h2>Put your phone in airplane mode</h2>
+<p>I started Aurora and Claude queried the lights. The colours were changing from one reading to the next but the controller reported it wasn’t running an effect.</p>
+<figure class="chat"><figcaption>Claude Code · November 28</figcaption>
+<pre><code><b>Shawn</b>   Airplane mode
+
+<b>Claude</b>  With the phone offline, the light has stopped changing: three readings a second apart came back identical. That suggests your phone was keeping Aurora going in the background. Does it look frozen outside too?
+
+<b>Shawn</b>   I'm not outside, and its not night.
+
+<b>Claude</b>  Fair enough, then the readings will have to do. Turn airplane mode off, and if the colours start moving again when the phone reconnects, that confirms the phone is driving Aurora.
+
+<b>Shawn</b>   Airplane mode off, but not on wifi</code></pre></figure>
+<p>The colours started changing again.</p>
+<p>My phone was on the cellular network. As far as we could tell I was animating the lights on the front of my house over the internet. We didn’t trace the traffic to see exactly how it got there.</p>
+<p>I can remember coming home on several occasions, seeing the lights sitting there static and wondering what the hell was wrong with them now. I spend most of my time inside the house so I have no idea how often they were actually animating.</p>
+<figure class="chat"><figcaption>Claude Code · November 28</figcaption>
+<pre><code><b>Shawn</b>   Homelab it is. Better automation that way. Phone is the controller, only works from the same network. AND we block those lights from the internet</code></pre></figure>
+<h2>Move + Twinkle</h2>
+<p>Here’s what I ended up running this Christmas. The red and green move along the house and every once in a while the odd bulb sparkles white like a star.</p>
+<figure>
+<svg id="house" viewBox="0 0 720 348" role="img" aria-label="A three-level split at night with moving red and green lights and white sparkles along the eaves">
+<defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#091428"/><stop offset="1" stop-color="#48627b"/></linearGradient>
+  <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#ffc078"/><stop offset="1" stop-color="#ffe8ad"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  <pattern id="siding" width="6" height="8" patternUnits="userSpaceOnUse"><rect width="6" height="8" fill="#455569"/><path d="M0 0H6" stroke="#293749" stroke-width="2"/></pattern>
+  <g id="window" stroke="#1b2738" stroke-width="5"><rect width="82" height="53" fill="url(#glass)"/><path d="M41 0V53M0 25H82" stroke-width="3"/></g>
+  <path id="pine" d="M0 0l-27 64h11l-24 51h17l-30 56H53l-30-56h17L16 64h11Z" fill="#102536"/>
+  <g id="bulb" fill="currentColor">
+    <circle r="18" opacity=".18"/><circle r="8" opacity=".4"/><circle r="4.5"/>
+    <circle r="2.2" fill="white" opacity=".8"/>
+  </g>
+</defs>
+<rect width="720" height="348" fill="url(#sky)"/>
+<circle cx="119" cy="62" r="42" fill="url(#glow)" opacity=".25"/><circle cx="119" cy="62" r="17" fill="#f4f4dc"/>
+<path fill="none" stroke="#f0f6ff" stroke-width="2" stroke-linecap="round" d="M39 35h0M203 48h0M276 94h0M371 32h0M584 36h0M648 79h0M687 33h0M222 109h0M321 62h0"/>
+<use href="#pine" x="35" y="117"/><use href="#pine" x="695" y="104"/>
+<path fill="#a4bcd1" d="M0 277Q220 252 720 271V348H0Z"/>
+<path fill="#623e40" d="M374 122H652V290H374Z"/>
+<path fill="url(#siding)" d="M374 121H652V216H374ZM68 183H378V291H68Z"/>
+<path fill="#19263b" stroke="#d9e6ee" stroke-width="7" stroke-linejoin="round" d="M350 121L511 49 675 121ZM47 182L126 122H351L393 182Z"/>
+<path stroke="#19263b" stroke-width="10" d="M47 188H393M350 127H675M381 217H660"/>
+<use href="#window" x="108" y="213"/><use href="#window" x="190" y="213"/>
+<use href="#window" x="414" y="147"/><use href="#window" x="545" y="147"/>
+<path fill="#1a2936" stroke="#b0c1cb" stroke-width="4" d="M302 211H352V292H302Z"/>
+<rect x="312" y="220" width="30" height="31" fill="url(#glass)"/>
+<path fill="#ffce8b" stroke="#1b2738" stroke-width="6" d="M411 241H496V273H411ZM544 241H629V273H544Z"/>
+<path fill="#d9e6ee" d="M0 280Q129 305 313 291T720 278V348H0Z"/>
+<path fill="#96acc1" d="M300 291H356L414 348H256Z"/>
+<g id="lights"></g>
+</svg>
+<div class="controls" hidden>
+<button type="button" id="play">Pause</button>
+<label><input type="checkbox" id="twinkle" checked> Twinkle</label>
+<label>Speed <input type="range" id="speed" min="1" max="10" value="4"></label>
+</div>
+<figcaption>A made-up three-level split. The Move and Twinkle maths are from House Lights. Turn Twinkle off to see what the lights can do on their own.</figcaption>
+</figure>
+<p>For plain old Move I can send the colours to the controller and tell it to move them, but as soon as I want the sparkles I have to take over the whole job. For each frame of the animation the server figures out what colour each bulb should be, mixes in the white and sends the whole works to the lights over the LAN.</p>
+<p>Now I can put a program together in the Android app, preview it and save it as Christmas. The server in my homelab takes care of the schedule and keeps the lights animating even if I leave the house with my phone.</p>
+<p>At this point I’d solved pretty much every problem I had with my LIFX lights. Unfortunately I’d also asked Claude to have a look at the WiZ bulbs.</p>
+<h2>What’s involved in turning on a light bulb?</h2>
+<p>I hadn’t put a whole lot of thought into securing any of this stuff. I’d put the lights and plugs on an untrusted VLAN to keep them from poking around the rest of my network, but they could get out to the internet all they wanted.</p>
+<p>As far as I knew, when I put a bulb in pairing mode, connected my phone to the bulb’s Wi-Fi and told it which network to join, I was giving my Wi-Fi credentials to the bulb.</p>
+<p>Here’s what Claude came back with after going through the WiZ app.</p>
+<figure class="chat"><figcaption>Claude Code · WiZ setup investigation · excerpt</figcaption>
+<pre><code><b>Claude</b>  The cloud request does not get your whole password. It gets the full network name and only the first half of the password.</code></pre></figure>
+<p>I particularly like the word “only” in there.</p>
+<p>Here’s how we figured WiZ was pairing my bulbs and plugs. I’m signed into my WiZ account on my phone and the bulb is acting as a little Wi-Fi access point.</p>
+<figure>
+<svg class="flow" viewBox="0 0 520 410" role="img" aria-labelledby="pair-title pair-desc">
+<title id="pair-title">WiZ pairing, in order from top to bottom</title>
+<desc id="pair-desc">The phone sends the full network name and first half of the password to WiZ. WiZ returns both encrypted. The phone sends those pieces and the remaining half in plain text to the device over its setup hotspot. The device reassembles the credentials and joins the home network.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="var(--cyan)" d="M0 0L10 5 0 10Z"/></marker></defs>
+<path class="guide" d="M73 58V221M260 58V322M447 58V350"/>
+<rect x="10" y="14" width="126" height="44" rx="5"/>
+<rect x="197" y="14" width="126" height="44" rx="5"/>
+<rect x="380" y="14" width="134" height="44" rx="5"/>
+<g class="node"><text x="73" y="42">WiZ cloud</text><text x="260" y="42">WiZ app</text><text x="447" y="42">Bulb or plug</text></g>
+<g class="data"><text x="166" y="89">Full SSID + first</text><text x="166" y="112">half of password</text></g>
+<path class="wire" d="M260 127H73"/>
+<text x="166" y="165">Encrypted SSID +</text><text x="166" y="188">encrypted first half</text>
+<path class="wire" d="M73 203H260"/>
+<text x="354" y="240">Both pieces +</text>
+<g class="data"><text x="354" y="263">second half</text><text x="354" y="286">in plain text</text></g>
+<path class="wire" d="M260 301H447"/>
+<text x="354" y="326">HTTP over setup Wi-Fi</text>
+<path class="wire" d="M447 331V351"/>
+<rect x="119" y="352" width="391" height="44" rx="5"/>
+<text x="314" y="380">Decrypt, reassemble and join home Wi-Fi</text>
+</svg>
+<figcaption>The orange bits are the parts of my Wi-Fi credentials each side gets from the app. WiZ gets the full network name and half the password.</figcaption>
+</figure>
+<p>I was disgusted. I’m standing there with my phone connected directly to a fucking light bulb and we’re making a round trip to WiZ’s servers with half my Wi-Fi password.</p>
+<p>By then I wanted these things offline on principle. There was also the small matter of having already spent a bunch of money on perfectly good hardware.</p>
+<h2>The lights need somebody to talk to</h2>
+<p>Once the bulbs and plugs were on my network I could control them locally. Keeping the pot lights on the network was a pain in the ass. During one of our tests both bulbs joined, got IP addresses and put themselves right back into pairing mode within about three minutes. Other times I’d end up with a white light that wouldn’t do anything.</p>
+<p>We figured out why the bulbs might have trouble staying connected with the internet blocked. There’s code in the firmware to reset the Wi-Fi connection if the bulb goes long enough without being able to reach WiZ’s MQTT broker. That gave us something to try.</p>
+<p>So now my Christmas lights server has an MQTT broker in it.</p>
+<aside>When the bulbs look up the address of the WiZ broker, my DNS server gives them the address of my server instead. They connect, periodically ask if it’s still there and it says yes.</aside>
+<p>My broker was running during that three-minute test. Both bulbs were back in pairing mode before either one even tried to connect to it.</p>
+<p>The funny part is I don’t use MQTT to turn the lights on. I send them UDP packets.</p>
+<figure>
+<svg class="flow" viewBox="0 0 520 476" role="img" aria-labelledby="lan-title lan-desc">
+<title id="lan-title">House Lights on my local network</title>
+<desc id="lan-desc">The Android app uses the House Lights REST API. The server schedules programs and sends UDP frames to LIFX and commands to WiZ. Local DNS points WiZ devices to the server’s MQTT broker for keepalives. Internet access from the devices is blocked.</desc>
+<rect x="155" y="14" width="210" height="44" rx="5"/>
+<text class="node" x="260" y="42">My Android app</text>
+<path class="wire" d="M260 58V111"/>
+<text x="317" y="91">REST API</text>
+<rect x="27" y="112" width="466" height="78" rx="5"/>
+<text class="node" x="260" y="143">House Lights server</text>
+<text x="260" y="170">Saved programs, schedule and animation frames</text>
+<path stroke="var(--cyan)" stroke-width="2" d="M128 190V204M392 190V204"/>
+<path class="wire" d="M128 253V273"/>
+<path class="wire" d="M392 253V273"/>
+<text x="128" y="224">UDP 56700</text><text x="128" y="248">Colours + effects</text>
+<text x="392" y="224">UDP 38899</text><text x="392" y="248">Colour + power</text>
+<rect x="14" y="274" width="228" height="48" rx="5"/>
+<rect x="278" y="274" width="228" height="48" rx="5"/>
+<text class="node" x="128" y="304">LIFX controller</text>
+<text class="node" x="392" y="304">WiZ bulbs + plugs</text>
+<path class="wire" d="M379 322V406M405 406V322"/>
+<text x="295" y="359">MQTT ping</text><text x="461" y="380">Reply</text>
+<rect x="136" y="407" width="370" height="50" rx="5"/>
+<text class="node" x="321" y="438">MQTT broker inside House Lights</text>
+</svg>
+<figcaption>How it’s supposed to work with the lights and plugs blocked from the internet. Local DNS points the WiZ devices at my broker. The light controls go straight from the server to the devices.</figcaption>
+</figure>
+<h2>Can you put the plug back in pairing mode?</h2>
+<p>I’m not an expert at reverse engineering but I know enough to have a pretty good idea when Claude is doing a piss poor job of it. Three times during this project I tripped the safeguards on Opus 5.5 and Claude Code dropped me down to Opus 4.8.</p>
+<p>I spent several days trying to keep it on track, getting it to check the things it was telling me and occasionally finding out it’d flat out lied to me about what it had done.</p>
+<p>There’s a bit of overhead involved in running the tests too.</p>
+<figure class="chat"><figcaption>Claude Code · November 29</figcaption>
+<pre><code><b>Shawn</b>   Not really. I buried it behind the TV again and the wife is watching TV. It would require kicking her off, moving all the christmas decorations down moving the fireplace. Again, you said you were done man. You fucked me here.</code></pre></figure>
+<p>At least half a dozen times I put things back together on Claude’s say-so and had to go get at them again. I figure I’ve got about 24 hours of my own time into this project and by the end of it I’d run out of steam.</p>
+<h2>Christmas 2026</h2>
+<dl>
+<dt>LIFX permanent outdoor lights</dt>
+<dd>Worked great. Custom animations, easy to operate and they come on automatically every evening.</dd>
+<dt>WiZ pot lights</dt>
+<dd>Frozen. We had a power outage and I lost the temporary DNS settings. They’re permanent now but I still have to onboard the bulbs again.</dd>
+<dt>WiZ smart plugs</dt>
+<dd>Disconnected. We operated the lights manually.</dd>
+</dl>
+<p>My wife wanted permanent outdoor lights and she got those last Christmas. As far as she’s concerned the rest of this is some hobby of mine.</p>
+<h2>Why didn’t I just use Home Assistant?</h2>
+<p>I had GPT interview me about this project to write this article.</p>
+<figure class="chat"><figcaption>OpenCode · December 30</figcaption>
+<pre><code><b>GPT</b>     Why didn't you use Home Assistant? I suspect that's going to be the first question a lot of readers ask.
+
+<b>Shawn</b>   WTF is home assistant?</code></pre></figure>
+<p>That’s the first time I’d heard of it.</p>
+<p>We went back through the Claude Code sessions and found one mention of Home Assistant in passing while discussing a completely different plug. At no point did Claude suggest I have a look at it before we went ahead and built a home automation server.</p>
+<p>Apparently <a href="https://www.home-assistant.io/">Home Assistant</a> already has local integrations for both <a href="https://www.home-assistant.io/integrations/lifx/">LIFX</a> and <a href="https://www.home-assistant.io/integrations/wiz/">WiZ</a>. I’d absolutely have tried it. I suspect I’d still have ended up writing the animation code and I have no idea how much of the grief with the WiZ bulbs it would’ve saved me.</p>
+<p>Having GPT bring it up while interviewing me about the thing I’d just spent 24 hours building is another tick in the box for <a href="../opencode/">getting out of the Anthropic ecosystem</a>.</p>
+<h2>What would I buy now?</h2>
+<p>I wouldn’t buy any of this stuff again, but I have no idea what I <em>would</em> buy.</p>
+<p>I think there’s a market for open hardware with no controller at all. Sell me a smart plug and give me the documentation to get it on my network. Give me an example that turns it on and exits, another one that shows me how I might build a server to control a bunch of them and a few prompts I can feed a coding agent to get started.</p>
+<p>I’ll finish House Lights. I’ve already got the animation I wanted and I can schedule it to come on every night without touching my phone.</p>
+<p>I’d still like to be able to turn on Christmas.</p>
+</article></main>
+<footer><a href="../software-factory/">← 04 / Software factory</a><a href="../../">All posts</a></footer>
+<script src="lights.js"></script>
+</html>
