@@ -8,6 +8,7 @@ Static project journal. The site lives at the repository root, with a custom dom
 - `articles/software-factory/` — two experiments with autonomous development
 - `articles/house-lights/` — running Christmas lights locally, with an interactive roofline
 - `articles/toyota/` — replacing the Toyota app, with a side-by-side remote start simulation
+- `articles/gas-prices/` — testing whether gas prices rise faster than they fall, with interactive charts
 - `audio/` — listening tests; CC0 source links are on the player page
 - `assets/` — project renders and the site stylesheet
 

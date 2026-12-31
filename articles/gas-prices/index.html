@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="I was pretty sure I knew why gas prices went up faster than they came down. I asked Claude Code to figure out how much it was costing me.">
+<title>I think I’m getting screwed at the gas pump | Lungdart</title>
+<link rel="icon" href="../../assets/prompt.svg">
+<link rel="stylesheet" href="../../assets/terminal.css">
+<style>
+.chart{background:#0e1915;border:1px solid var(--line);border-radius:.4rem;padding:clamp(.75rem,3vw,1.4rem);font: .95rem/1.55 var(--mono)}
+.chart figcaption{margin:1rem 0 0}
+.chart svg{display:block;width:100%;margin:1rem 0}
+.chart label,.legend{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.chart input{accent-color:var(--green);cursor:pointer}
+.chart input[type=range]{width:100%;margin:.75rem 0 0}
+.chart output{color:var(--green);margin-left:auto}
+.legend{gap:1rem}
+.pump,.up{color:var(--green)}
+.cost,.down{color:var(--cyan)}
+.plot{margin:1rem 0;padding:1rem 0;border-block:1px solid var(--line)}
+.row{display:grid;grid-template-columns:4.5rem 1fr 5rem;align-items:center;gap:.5rem}
+.row span{height:1rem;background:currentColor}
+.row b{text-align:right;font-weight:normal}
+.chart fieldset{display:flex;flex-wrap:wrap;gap:.5rem 1rem;border:0;padding:0;margin:0}
+.chart legend{margin-bottom:.5rem;padding:0}
+.chart fieldset label{cursor:pointer}
+.chart [hidden]{display:none}
+details{margin:1.5rem 0;border-block:1px solid var(--line);font-size:1rem}
+summary{padding:1rem 0;color:var(--green);font-family:var(--mono);cursor:pointer}
+</style>
+<header><a class="prompt" href="../../">~/lungdart $ <span class="cursor"></span></a><nav><a href="../../#posts">./posts</a></nav></header>
+<main><article>
+<div class="meta">07 / DATA ANALYSIS</div>
+<h1>I think I’m getting screwed at the gas pump</h1>
+<p>In May 2026, after the war in Iran sent gas prices through the roof, I was making the same complaint as everybody else. As soon as the price of oil goes up we’re paying more at the pump, but when oil gets cheaper the price of gas takes its sweet time coming back down.</p>
+<p>Where I live there’s a regulatory board that sets a maximum price you can charge for gas. I was 100% convinced the whole thing was corrupt and the people setting the price stood to profit from the difference, so I asked Claude Code to figure out how much money I was getting screwed out of every time I filled up my car.</p>
+<h2>Who’s paying for the next truckload?</h2>
+<p>Say the gas I’m putting in my car today cost a buck a litre and the next truckload is going to cost $1.10. As far as I’m concerned I should start paying the extra ten cents when I start buying the more expensive gas.</p>
+<p>What I suspected was that the board used the cost of the next truckload on the way up and the cost of the last one on the way down.</p>
+<figure class="chat"><figcaption>Claude Code · May 23 · excerpt from my theory</figcaption>
+<pre><code>My guess is that they raise the price quickly under the assumption that replacement of reserves is going to cost more than expected, not because their actual costs have increased yet. But they won't lower the cost of gas under the same pretense, a replacement is projected to be cheaper, but they want their profit margins on their reserves.</code></pre></figure>
+<h2>Dammit, Jim, I’m an engineer, not a statistician!</h2>
+<p>I’m pretty sure this was my first go at data analysis with Claude Code. The extent of my plan was to get the historical maximum gas prices and compare them to the price of a barrel of oil. I figured Claude knew more about statistics than I did so I left it up to Claude to figure out how to test my theory.</p>
+<figure class="chat"><figcaption>Claude Code · May 23</figcaption>
+<pre><code>I want you to grab any data you need, build any systems you need, run any algorithms you need, and output something I can view. A paper, a spread sheet, some program that shows a graph, something. Then give me a summary of the findings as well</code></pre></figure>
+<p>Claude wrote a bunch of Python to pull nearly 20 years’ worth of pricing decisions out of the board’s PDFs. It also pulled historical oil prices, wholesale gasoline prices, exchange rates and monthly retail prices for eight cities.</p>
+<p>I’d asked about the price of a barrel of oil, but the board uses a gasoline benchmark so Claude compared the board’s maximum price to a publicly available wholesale gasoline price. It converted the wholesale figures to the same currency and units as the board’s numbers and averaged them over the seven days leading up to each pricing decision.</p>
+<h2>Rockets and feathers</h2>
+<p>Apparently enough people have had this particular gripe about gas prices that economists have a name for it. Prices go up like a rocket and come down like a feather.</p>
+<p>Say the wholesale price goes up 30 cents in a week and then drops a nickel a week for the next six weeks. Here’s what that would look like at the pump if every change got passed along to me right away.</p>
+<figure class="chart">
+<div class="legend"><span class="pump">━━ At the pump</span><span class="cost">┄┄ Wholesale</span></div>
+<svg viewBox="0 0 520 248" role="img" aria-labelledby="example-title example-desc">
+<title id="example-title">An example with a fixed 50-cent spread</title>
+<desc id="example-desc">Wholesale and pump prices both rise 30 cents in one week and take six weeks to fall back. The two lines stay 50 cents apart.</desc>
+<path d="M72 22H502M72 82H502M72 142H502M72 202H502" stroke="#344941" fill="none"/>
+<g fill="#afc5ba" font-size="21">
+<text x="4" y="28">$1.90</text><text x="4" y="88">$1.60</text><text x="4" y="148">$1.30</text><text x="4" y="208">$1.00</text>
+<g text-anchor="middle"><text x="78" y="234">0</text><text x="138" y="234">1</text><text x="198" y="234">2</text><text x="258" y="234">3</text><text x="318" y="234">4</text><text x="378" y="234">5</text><text x="438" y="234">6</text><text x="498" y="234">7</text></g>
+</g>
+<g fill="none" stroke-width="4" stroke-linejoin="round">
+<polyline id="pump" stroke="var(--green)" points="78,102 138,42 498,102"/>
+<polyline id="wholesale" stroke="var(--cyan)" stroke-dasharray="8 5" points="78,202 138,142 498,202"/>
+</g>
+</svg>
+<div id="duration-controls" hidden>
+<label for="duration">Time to fall back <output id="weeks" for="duration">6 weeks</output></label>
+<input type="range" id="duration" min="1" max="6" value="6" aria-label="Weeks for the wholesale price to fall back">
+</div>
+<figcaption>Made-up prices per litre, plotted by week. Move the slider to change how long the wholesale price takes to come back down. The gap between the two lines stays at 50 cents.</figcaption>
+</figure>
+<p>What I wanted to know was how long I’d have to wait for each of those nickels to come off the price at the pump compared to how long it took the 30 cents to go on. Claude used the board’s published maximums to make that comparison.</p>
+<h2>What happened when wholesale prices changed?</h2>
+<p>Here’s how much the model estimated the board’s maximum price for regular self-serve gas would change if the wholesale price went up or down ten cents. You can look at the first adjustment on its own or see how much the price changed over five adjustments.</p>
+<figure class="chart">
+<fieldset id="horizon" hidden>
+<legend>Estimated response to a 10¢ wholesale change</legend>
+<label><input type="radio" name="period" value="first">First adjustment</label>
+<label><input type="radio" name="period" value="total" checked>Including the next four</label>
+</fieldset>
+<div class="plot" aria-live="polite">
+<div class="row up">Rise <span style="width:78.45%"></span><b>+11.0¢</b></div>
+<div class="row down">Fall <span style="width:86.16%"></span><b>−12.1¢</b></div>
+</div>
+<div id="interval">Estimated difference: −1.1¢. 95% confidence interval: −3.1¢ to +0.9¢.</div>
+<figcaption>Historical data, 2006–2026. Both bars show the size of the change in the regulated maximum. A positive difference means the increase was bigger than the decrease.</figcaption>
+</figure>
+<p>If I was right I’d expect the increase to be bigger than the decrease on that first adjustment, but Claude’s estimates were a 10.3-cent increase and a 12.5-cent decrease.</p>
+<p>By the fifth adjustment the estimated drop was still about a penny bigger than the increase, although there was enough uncertainty in both comparisons that we couldn’t say with much confidence which way it went.</p>
+<details>
+<summary>What we actually tested</summary>
+<p>Of 981 pricing decisions, the original analysis excluded 69 flagged as special adjustments. That left 912 observations and 907 usable rows after calculating changes and allowing for four lags.</p>
+<p>Claude’s first model assumed a stable long-term relationship between the two price series. Its check for that relationship came back inconclusive, so it based the headline result on a second model using changes in prices instead of their levels.</p>
+<p>That regression estimated separate responses to wholesale increases and decreases, both immediately and over the next four observations. The test comparing the sums gave p = 0.291. The 95% interval above comes from the same regression using Newey-West standard errors.</p>
+<p>In a follow-up check GPT compared the responses at all five points jointly rather than just comparing the totals (p = 0.370). Some dates in the original data were weeks or even months apart. Restricting the calculation to runs of consecutive weekly observations left 673 usable rows. The results were still inconclusive for both the totals (p = 0.183) and the timing (p = 0.468).</p>
+<p>The monthly retail data did show an asymmetry in my direction in one of the models for the local city. That series includes years before regulation and measures actual retail prices rather than the weekly ceiling. The original analysis also looked at the special adjustments separately, with mixed results depending on the test.</p>
+<p>I’m leaving out the names of the board and cities and the raw price series because I’d rather not advertise where I live. That limits how much of this you can reproduce from the article.</p>
+</details>
+<h2>Peer review</h2>
+<p>I understood very little of the statistical analysis Claude gave me and I still understand very little of it. Had the results confirmed my suspicions I probably would’ve shared the graphs on Facebook and Discord and gone on with my life, but since Claude was telling me I was wrong I suddenly found myself very concerned with the quality of its statistical analysis.</p>
+<figure class="chat"><figcaption>Claude Code · May 23 · last prompt of the investigation</figcaption>
+<pre><code>Please review the data, analaysis, methodolgy and outcomes. Ensure they are statistically correct. Basically, peer review these findings!</code></pre></figure>
+<p>I can usually tell when Claude’s doing a lousy job of writing software but I have no idea how I’d tell if it picked the wrong statistical test. I figured if I got it to go over its work a few times and it kept coming back with the same answer I’d have a little more confidence in it.</p>
+<p>One thing about adding up five adjustments is you can get to the same price at the end and still pay more for every tank of gas you bought along the way. I’ve since had GPT reproduce Claude’s calculation and check for differences in timing across all five adjustments. It couldn’t pick out a consistent difference either.</p>
+<p>That gave me a little more confidence in the result, although if the wholesale price we picked was a lousy stand-in for the board’s benchmark, both Claude and GPT were working with the same lousy data.</p>
+<p>I never did get a dollar figure for how much I was getting screwed out of at the pump. I still think gas goes up faster than it comes down, but I’m willing to accept I was probably wrong about the regulator being responsible. For all I know the wholesale price does exactly what I made it do in that first graph.</p>
+<h2>Can AI do this?</h2>
+<p>I try to ask myself that about pretty much everything these days. The whole point of getting AI to do more and more of this stuff is to find out where it starts to fall on its face and get better at using it myself.</p>
+<p>There’s a handful of us in a group chat who’ll spend our evenings tinkering with something and a few weeks later it seems like everybody’s doing it. (I was building <a href="../software-factory/">software factories</a> at home before I had anything like that available to me at work, and I’d put the company I work for right at the forefront of AI adoption.)</p>
+<p>It’s a strange feeling being that validated and at the same time feeling pretty isolated from most of the people around you. I’d like to stay out in front of it and I figure my best bet is to keep trying things like this.</p>
+<h2>Checking my own bias</h2>
+<p>Going into this I had no idea if Claude could even get its hands on the historical gas prices. By the next morning I had nearly 20 years’ worth of data and a statistical analysis of it, and the part I was struggling with was figuring out how much of the answer I could trust.</p>
+<p>I’ve got enough confidence now to try it again. If I’m going to get any good at this I should probably get in the habit of checking its work when it agrees with me too.</p>
+</article></main>
+<footer><a href="../toyota/">← 06 / Remote starter</a><a href="../../">All posts</a></footer>
+<script src="charts.js"></script>
+</html>
